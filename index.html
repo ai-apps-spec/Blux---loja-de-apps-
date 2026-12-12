@@ -97,6 +97,19 @@
     .section-head h2 { font-size: 22px; margin: 0; letter-spacing: -.5px; }
     .section-head p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
     .categories { display: flex; gap: 9px; flex-wrap: wrap; }
+    /* ===== MODIFICAÇÃO: filtros de categoria agora são abertos em uma janela centralizada. ===== */
+    .category-filter-row { display: flex; justify-content: flex-start; margin: 0 0 18px; }
+    .category-open-button { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); color: #53657d; background: white; border-radius: 12px; padding: 10px 15px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: .18s; }
+    .category-open-button:hover, .category-open-button[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+    .category-open-chevron { font-size: 11px; line-height: 1; transition: transform .18s; }
+    .category-open-button[aria-expanded="true"] .category-open-chevron { transform: rotate(180deg); }
+    .category-dialog { width: min(370px, 100%); padding: 21px; border-radius: 22px; }
+    .category-dialog .dialog-header { margin-bottom: 15px; }
+    .category-dialog .categories { display: flex; flex-wrap: wrap; gap: 9px; }
+    .category-dialog[hidden] { display: none; }
+    body.dark-theme .category-open-button { background: var(--white); color: #c4d1e2; }
+    body.dark-theme .category-open-button:hover, body.dark-theme .category-open-button[aria-expanded="true"] { background: var(--blue-light); color: #fff; }
+    body.dark-theme .category-dialog { background: var(--white); color: var(--ink); }
     .chip { border: 1px solid var(--line); color: #53657d; background: white; border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 650; transition: .18s; }
     .chip:hover, .chip.active { color: white; border-color: var(--blue); background: var(--blue); }
     .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -353,6 +366,16 @@
     <p class="pwa-msg" id="pwaMsg" role="status" hidden></p>
     <iframe class="pwa-frame" id="pwaFrame" title="App"></iframe>
   </div>
+  <!-- MODIFICAÇÃO: janela fora da região principal para que o fundo possa ser inert sem bloquear o diálogo. -->
+  <div class="modal-backdrop" id="categoriesModal" hidden>
+    <section class="dialog category-dialog" role="dialog" aria-modal="true" aria-labelledby="categoryDialogTitle">
+      <div class="dialog-header"><h2 id="categoryDialogTitle">Categorias</h2><button class="dialog-close" id="categoryDialogClose" type="button" aria-label="Fechar">×</button></div>
+      <!-- MODIFICAÇÃO: filtros originais preservados dentro da janela de categorias. -->
+      <nav class="categories" id="categories" aria-label="Categorias">
+            <button class="chip active" data-category="Todos" data-i18n="all">Todos</button><button class="chip" data-category="Produtividade" data-i18n="productivity">Produtividade</button><button class="chip" data-category="Design" data-i18n="design">Design</button><button class="chip" data-category="Finanças" data-i18n="finance">Finanças</button><button class="chip" data-category="Entretenimento" data-i18n="entertainment">Entretenimento</button>
+      </nav>
+    </section>
+  </div>
   <main id="inicio">
     <section class="hero" aria-label="Destaque">
       <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">Descubra algo novo</div><h1 id="heroTitle">Os apps certos para<br>o seu dia a dia.</h1><p id="heroDescription">Explore ferramentas incríveis para trabalhar, aprender, criar e se divertir — tudo em um só lugar.</p></div>
@@ -360,9 +383,8 @@
     </section>
     <section aria-labelledby="popular-title">
       <div class="section-head"><div><h2 id="popular-title">Aplicativos populares</h2><p id="popularDescription">Uma seleção para você começar a explorar.</p></div></div>
-      <!-- MODIFICAÇÃO: navegação semântica para filtros de categoria. --><nav class="categories" id="categories" aria-label="Categorias">
-        <button class="chip active" data-category="Todos" data-i18n="all">Todos</button><button class="chip" data-category="Produtividade" data-i18n="productivity">Produtividade</button><button class="chip" data-category="Design" data-i18n="design">Design</button><button class="chip" data-category="Finanças" data-i18n="finance">Finanças</button><button class="chip" data-category="Entretenimento" data-i18n="entertainment">Entretenimento</button>
-      </nav>
+      <!-- ===== MODIFICAÇÃO: botão de categorias à esquerda e filtros dentro do diálogo centralizado. ===== -->
+      <div class="category-filter-row"><button class="category-open-button" id="categoryOpenButton" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="categoriesModal"><span id="categoryOpenLabel">Categorias</span><span class="category-open-chevron" aria-hidden="true">⌄</span></button></div>
       <div class="app-grid" id="appGrid" style="margin-top:18px"></div>
     </section>
     <aside class="banner"><div class="banner-left"><span class="banner-icon">🛡️</span><div><strong id="bannerTitle">Uma experiência simples e segura</strong><span id="bannerDescription">Descubra seus próximos aplicativos favoritos.</span></div></div><div class="banner-actions"><a class="explore" id="exploreLink" href="#popular-title">Explorar apps</a><div class="games-help-control" id="gamesHelpControl"><button class="games-help-button" id="gamesHelpButton" type="button" aria-label="Informações sobre novidades" aria-expanded="false" aria-controls="gamesHelpPopover">?</button><div class="games-help-popover" id="gamesHelpPopover" role="dialog" aria-label="Novidades da Blux" tabindex="-1" hidden><p>Em breve terá jogos também aqui na Blux, e mais apps</p></div></div></div></aside>
@@ -2984,6 +3006,11 @@
       document.getElementById('popular-title').textContent = t.popular;
       document.getElementById('popularDescription').textContent = t.popularDescription;
       document.getElementById('categories').setAttribute('aria-label', t.categories);
+      // MODIFICAÇÃO: botão e título da janela de categorias acompanham o idioma selecionado.
+      document.getElementById('categoryOpenLabel').textContent = t.categories;
+      document.getElementById('categoryDialogTitle').textContent = t.categories;
+      document.getElementById('categoriesModal').querySelector('[aria-labelledby="categoryDialogTitle"]').setAttribute('aria-label', t.categories);
+      document.getElementById('categoryDialogClose').setAttribute('aria-label', t.closeDialog);
       document.querySelectorAll('[data-i18n]').forEach(element => element.textContent = t[element.dataset.i18n]);
       document.getElementById('bannerTitle').textContent = t.bannerTitle;
       document.getElementById('bannerDescription').textContent = t.bannerDescription;
@@ -3333,7 +3360,7 @@
     const downloadError = document.getElementById('downloadError');
     function syncBackgroundInert() {
       const drawerOpen = document.getElementById('sideDrawer').classList.contains('open');
-      const modalOpen = !publishModal.hidden || !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden;
+      const modalOpen = !publishModal.hidden || !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden;
       const blockBackground = drawerOpen || modalOpen;
       [document.querySelector('.topbar'), document.getElementById('inicio'), document.querySelector('footer')].forEach(element => { element.inert = blockBackground; });
       document.body.style.overflow = blockBackground ? 'hidden' : '';
@@ -3614,7 +3641,7 @@
     document.addEventListener('click', event => {
       if (!gamesHelpPopover.hidden && !gamesHelpControl.contains(event.target)) setGamesHelpOpen(false);
     });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); else if (!publishModal.hidden && !publishRequestPending) closePublishFlow(); setDrawer(false); } });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); else if (!publishModal.hidden && !publishRequestPending) closePublishFlow(); setDrawer(false); } });
     const languageToggle = document.getElementById('languageToggle');
     const languageOptions = document.getElementById('languageOptions');
     languageToggle.setAttribute('aria-expanded', String(languageExpanded));
@@ -3644,7 +3671,22 @@
       const option = event.target.closest('.theme-option');
       if (option) applyTheme(option.dataset.theme);
     });
-    document.getElementById('categories').addEventListener('click', event => { const button = event.target.closest('.chip'); if (!button) return; document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active')); button.classList.add('active'); selectedCategory = button.dataset.category; saveState(); render(); });
+    // ===== MODIFICAÇÃO: abertura/fechamento acessível da janela de categorias. =====
+    const categoriesModal = document.getElementById('categoriesModal');
+    const categoryOpenButton = document.getElementById('categoryOpenButton');
+    function setCategoriesModalOpen(open, restoreFocus = false) {
+      categoriesModal.hidden = !open;
+      categoryOpenButton.setAttribute('aria-expanded', String(open));
+      syncBackgroundInert();
+      if (open) {
+        const activeCategory = categoriesModal.querySelector('.chip.active') || categoriesModal.querySelector('.chip');
+        activeCategory?.focus();
+      } else if (restoreFocus) categoryOpenButton.focus();
+    }
+    categoryOpenButton.addEventListener('click', () => setCategoriesModalOpen(categoriesModal.hidden));
+    document.getElementById('categoryDialogClose').addEventListener('click', () => setCategoriesModalOpen(false, true));
+    categoriesModal.addEventListener('click', event => { if (event.target === categoriesModal) setCategoriesModalOpen(false, true); });
+    document.getElementById('categories').addEventListener('click', event => { const button = event.target.closest('.chip'); if (!button) return; document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active')); button.classList.add('active'); selectedCategory = button.dataset.category; saveState(); render(); setCategoriesModalOpen(false, true); });
     search.addEventListener('input', () => { saveState(); updateSearchMarquee(); render(); });
     search.addEventListener('focus', updateSearchMarquee);
     search.addEventListener('blur', updateSearchMarquee);
