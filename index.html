@@ -107,6 +107,15 @@
     .category-dialog .dialog-header { margin-bottom: 15px; }
     .category-dialog .categories { display: flex; flex-wrap: wrap; gap: 9px; }
     .category-dialog[hidden] { display: none; }
+    /* ===== MODIFICAÇÃO: janela de aviso quando muda o link de download de um app/jogo. ===== */
+    .update-notice-backdrop { z-index: 40; }
+    .update-notice-dialog { width: min(470px, 100%); padding: 23px; border: 2px solid var(--blue); border-radius: 22px; }
+    .update-notice-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 13px; }
+    .update-notice-title { margin: 0; color: var(--ink); font-size: 21px; font-weight: 800; line-height: 1.3; text-align: left; }
+    .update-notice-message { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; text-align: left; }
+    .update-notice-close { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--blue-light); color: var(--blue); font: inherit; font-size: 23px; line-height: 1; cursor: pointer; }
+    .update-notice-close:hover { background: var(--blue); color: #fff; }
+    body.dark-theme .update-notice-dialog { border-color: var(--blue); background: var(--white); }
     body.dark-theme .category-open-button { background: var(--white); color: #c4d1e2; }
     body.dark-theme .category-open-button:hover, body.dark-theme .category-open-button[aria-expanded="true"] { background: var(--blue-light); color: #fff; }
     body.dark-theme .category-dialog { background: var(--white); color: var(--ink); }
@@ -376,6 +385,13 @@
       </nav>
     </section>
   </div>
+  <!-- ===== MODIFICAÇÃO: aviso de atualização de link; fecha somente pelo botão ×. ===== -->
+  <div class="modal-backdrop update-notice-backdrop" id="updateNoticeModal" hidden>
+    <section class="dialog update-notice-dialog" role="dialog" aria-modal="true" aria-labelledby="updateNoticeTitle" aria-describedby="updateNoticeMessage">
+      <div class="update-notice-header"><h2 class="update-notice-title" id="updateNoticeTitle">Nova atualização disponível!</h2><button class="update-notice-close" id="updateNoticeClose" type="button" aria-label="Fechar">×</button></div>
+      <p class="update-notice-message" id="updateNoticeMessage"></p>
+    </section>
+  </div>
   <main id="inicio">
     <section class="hero" aria-label="Destaque">
       <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">Descubra algo novo</div><h1 id="heroTitle">Os apps certos para<br>o seu dia a dia.</h1><p id="heroDescription">Explore ferramentas incríveis para trabalhar, aprender, criar e se divertir — tudo em um só lugar.</p></div>
@@ -556,6 +572,75 @@
     const FEATURED_MINHA_LISTA_APK_URL = 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/download/Lista-de-compras/minhalista.ai_v3.9.5.apk';
     // MODIFICAÇÃO: link direto do APK do Dicionário de códigos.
     const FEATURED_DICTIONARY_APK_URL = 'https://github.com/ai-apps-spec/Dicion-rio-de-c-digo-HTML-CSS-e-JAVASCRIPT-/releases/download/Dicion%C3%A1rio-de-c%C3%B3digos/dicionrio-de-cdigo-html.v2.5.0.apk';
+    // ===== MODIFICAÇÃO: textos e histórico local dos links usados pelos botões Baixar. =====
+    const UPDATE_NOTICE_STORAGE_KEY = 'blux-download-link-history-v1';
+    // URLs da versão anterior; servem de referência na primeira execução desta lógica.
+    const INITIAL_DOWNLOAD_LINKS = {
+      'bluestore-featured-minha-lista-v1': 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/download/Lista-de-compras/minhalista.ai_v3.9.5.apk',
+      'blux-featured-blockway-v1': 'https://github.com/ai-apps-spec/BlockWay/releases/download/BlockWay/blockway_game_v1.1.9.apk',
+      'bluestore-featured-minha-lista-v2-dicionario': 'https://github.com/ai-apps-spec/Dicion-rio-de-c-digo-HTML-CSS-e-JAVASCRIPT-/releases/download/Dicion%C3%A1rio-de-c%C3%B3digos/dicionrio-de-cdigo-html.v2.5.0.apk'
+    };
+    const UPDATE_NOTICE_COPY = {
+      'pt-BR': { title: 'Nova atualização disponível!', before: 'Nova versão do app ', after: ' disponível.' },
+      'pt-PT': { title: 'Nova atualização disponível!', before: 'Está disponível uma nova versão da aplicação ', after: '.' },
+      en: { title: 'New update available!', before: 'A new version of ', after: ' is available.' },
+      es: { title: '¡Nueva actualización disponible!', before: 'Ya está disponible una nueva versión de ', after: '.' }
+    };
+    const getFeaturedDownloadLinks = () => ({
+      [FEATURED_LOCAL_APP_ID]: FEATURED_MINHA_LISTA_APK_URL,
+      [FEATURED_BLOCKWAY_APP_ID]: FEATURED_BLOCKWAY_APK_URL,
+      [FEATURED_DICTIONARY_APP_ID]: FEATURED_DICTIONARY_APK_URL
+    });
+    let pendingDownloadLinkNotices = [];
+    let activeDownloadLinkNotice = null;
+    function readDownloadLinkHistory() {
+      try { return JSON.parse(localStorage.getItem(UPDATE_NOTICE_STORAGE_KEY) || '{}') || {}; }
+      catch (error) { return {}; }
+    }
+    function writeDownloadLinkHistory(history) {
+      try { localStorage.setItem(UPDATE_NOTICE_STORAGE_KEY, JSON.stringify(history)); }
+      catch (error) { /* O aviso não impede o uso normal da loja se o armazenamento não estiver disponível. */ }
+    }
+    function showNextDownloadLinkNotice() {
+      if (activeDownloadLinkNotice || !pendingDownloadLinkNotices.length) return;
+      activeDownloadLinkNotice = pendingDownloadLinkNotices.shift();
+      const copy = UPDATE_NOTICE_COPY[currentLanguage] || UPDATE_NOTICE_COPY['pt-BR'];
+      document.getElementById('updateNoticeTitle').textContent = copy.title;
+      document.getElementById('updateNoticeMessage').textContent = copy.before + activeDownloadLinkNotice.name + copy.after;
+      const notice = document.getElementById('updateNoticeModal');
+      notice.hidden = false;
+      syncBackgroundInert();
+      document.getElementById('updateNoticeClose').focus();
+    }
+    function detectChangedDownloadLinks() {
+      const currentLinks = getFeaturedDownloadLinks();
+      const previousLinks = readDownloadLinkHistory();
+      const history = { ...previousLinks };
+      for (const [appId, url] of Object.entries(currentLinks)) {
+        const app = FEATURED_LOCAL_APPS.find(item => item.id === appId);
+        const previouslyUsedUrl = previousLinks[appId] || INITIAL_DOWNLOAD_LINKS[appId];
+        if (previouslyUsedUrl && previouslyUsedUrl !== url && app) {
+          pendingDownloadLinkNotices.push({ id: appId, name: app.name, url });
+        } else {
+          history[appId] = url;
+        }
+      }
+      writeDownloadLinkHistory(history);
+      showNextDownloadLinkNotice();
+    }
+    function closeDownloadLinkNotice() {
+      const notice = document.getElementById('updateNoticeModal');
+      notice.hidden = true;
+      if (activeDownloadLinkNotice) {
+        const history = readDownloadLinkHistory();
+        history[activeDownloadLinkNotice.id] = activeDownloadLinkNotice.url;
+        writeDownloadLinkHistory(history);
+      }
+      activeDownloadLinkNotice = null;
+      syncBackgroundInert();
+      if (pendingDownloadLinkNotices.length) showNextDownloadLinkNotice();
+    }
+
     document.querySelectorAll('[data-blux-brand-icon]').forEach(image => { image.src = BLUX_BRAND_ICON_DATA; });
     const FEATURED_LOCAL_APP_ID = 'bluestore-featured-minha-lista-v1';
     const FEATURED_LOCAL_APP = {
@@ -3011,6 +3096,7 @@
       document.getElementById('categoryDialogTitle').textContent = t.categories;
       document.getElementById('categoriesModal').querySelector('[aria-labelledby="categoryDialogTitle"]').setAttribute('aria-label', t.categories);
       document.getElementById('categoryDialogClose').setAttribute('aria-label', t.closeDialog);
+      document.getElementById('updateNoticeClose').setAttribute('aria-label', t.closeDialog);
       document.querySelectorAll('[data-i18n]').forEach(element => element.textContent = t[element.dataset.i18n]);
       document.getElementById('bannerTitle').textContent = t.bannerTitle;
       document.getElementById('bannerDescription').textContent = t.bannerDescription;
@@ -3360,7 +3446,7 @@
     const downloadError = document.getElementById('downloadError');
     function syncBackgroundInert() {
       const drawerOpen = document.getElementById('sideDrawer').classList.contains('open');
-      const modalOpen = !publishModal.hidden || !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden;
+      const modalOpen = !publishModal.hidden || !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden || !document.getElementById("updateNoticeModal").hidden;
       const blockBackground = drawerOpen || modalOpen;
       [document.querySelector('.topbar'), document.getElementById('inicio'), document.querySelector('footer')].forEach(element => { element.inert = blockBackground; });
       document.body.style.overflow = blockBackground ? 'hidden' : '';
@@ -3641,7 +3727,8 @@
     document.addEventListener('click', event => {
       if (!gamesHelpPopover.hidden && !gamesHelpControl.contains(event.target)) setGamesHelpOpen(false);
     });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); else if (!publishModal.hidden && !publishRequestPending) closePublishFlow(); setDrawer(false); } });
+    document.getElementById('updateNoticeClose').addEventListener('click', closeDownloadLinkNotice);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!document.getElementById('updateNoticeModal').hidden) return; if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); else if (!publishModal.hidden && !publishRequestPending) closePublishFlow(); setDrawer(false); } });
     const languageToggle = document.getElementById('languageToggle');
     const languageOptions = document.getElementById('languageOptions');
     languageToggle.setAttribute('aria-expanded', String(languageExpanded));
@@ -3694,6 +3781,8 @@
     if (typeof closeAccountPopover === 'undefined') window.closeAccountPopover = () => {};
     applyTheme(currentTheme);
     applyLanguage(currentLanguage);
+    // MODIFICAÇÃO: detecta mudanças dos links de download e avisa uma vez por app/link novo.
+    detectChangedDownloadLinks();
 
     // ===== Ver: abre o app em tela cheia dentro da própria BlueStore =====
     const appViewer = document.getElementById('appViewer');
