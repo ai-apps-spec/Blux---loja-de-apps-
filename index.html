@@ -265,9 +265,36 @@
     body.dark-theme .dialog-button:not(.primary):not(.danger) { border-color: #40536b; background: #172438; color: #dce7f5; }
     body.dark-theme .dialog-close { background: #203d63; color: #b8d5ff; }
     body.dark-theme .custom-app-meta { color: #b5c3d5; }
+    /* ===== MODIFICAÇÃO: animação breve de atualização automática ao entrar na Blux. ===== */
+    .blux-entry-refresh-indicator { position: fixed; z-index: 100; top: 8px; left: 50%; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--blue); border-radius: 50%; background: var(--white); color: var(--blue); box-shadow: 0 4px 16px rgba(23, 105, 224, .18); opacity: 0; transform: translate(-50%, -58px); transition: transform .42s cubic-bezier(.2,.75,.25,1), opacity .2s ease; pointer-events: none; }
+    .blux-entry-refresh-indicator::before { content: "↓"; font-size: 20px; font-weight: 800; line-height: 1; }
+    body.blux-entry-refreshing .blux-entry-refresh-indicator { opacity: 1; transform: translate(-50%, 0); }
+    body.blux-entry-refreshing > header, body.blux-entry-refreshing > main, body.blux-entry-refreshing > footer { transform: translateY(42px); transition: transform .42s cubic-bezier(.2,.75,.25,1); }
+    body > header, body > main, body > footer { transition: transform .42s cubic-bezier(.2,.75,.25,1); }
+    @media (prefers-reduced-motion: reduce) { .blux-entry-refresh-indicator, body.blux-entry-refreshing > header, body.blux-entry-refreshing > main, body.blux-entry-refreshing > footer, body > header, body > main, body > footer { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
+  <!-- ===== MODIFICAÇÃO: indicador visual do recarregamento único ao entrar na Blux. ===== -->
+  <div class="blux-entry-refresh-indicator" id="bluxEntryRefreshIndicator" role="status" aria-label="Atualizando a Blux" aria-hidden="true"></div>
+  <script>
+    // Faz uma única recarga da página ao entrar; a marca de sessão interrompe o ciclo na recarga seguinte.
+    (() => {
+      const entryRefreshKey = 'blux-auto-refresh-on-entry-pending-v1';
+      try {
+        if (sessionStorage.getItem(entryRefreshKey) === '1') {
+          sessionStorage.removeItem(entryRefreshKey);
+          return;
+        }
+        sessionStorage.setItem(entryRefreshKey, '1');
+      } catch (error) {
+        // Sem armazenamento de sessão, não recarrega para evitar qualquer possibilidade de ciclo.
+        return;
+      }
+      requestAnimationFrame(() => document.body.classList.add('blux-entry-refreshing'));
+      window.setTimeout(() => window.location.reload(), 520);
+    })();
+  </script>
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="Blux início"><!-- MODIFICAÇÃO: ícone da marca substituído pela imagem enviada. --><span class="brand-mark"><img data-blux-brand-icon alt=""></span> Blux</a>
     <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><span class="search-marquee" id="searchMarquee" aria-hidden="true"><span class="marquee-track" id="searchMarqueeTrack"><!-- MODIFICAÇÃO: texto inicial da busca atualizado para incluir apps e jogos. --><span class="marquee-text" id="searchMarqueeText">Pesquisar aplicativos ou jogos...</span><span class="marquee-text" id="searchMarqueeCopy">Pesquisar aplicativos ou jogos...</span></span></span><input class="search" id="search" type="search" placeholder="" aria-label="Buscar aplicativos"></label>
