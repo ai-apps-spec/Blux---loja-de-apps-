@@ -637,12 +637,12 @@
       en: { title: 'New update available!', before: 'A new version of ', after: ' is available.' },
       es: { title: '¡Nueva actualización disponible!', before: 'Ya está disponible una nueva versión de ', after: '.' }
     };
-    // ===== MODIFICAÇÃO: mensagens para anúncio de novos apps e jogos adicionados pelo usuário. =====
+    // ===== MODIFICAÇÃO: textos do aviso centralizado ao adicionar um card de app ou jogo; usa o azul da Blux e funciona no Pages/WebView do APK. =====
     const NEW_ITEM_NOTICE_COPY = {
-      'pt-BR': { appTitle: 'Novo app foi adicionado na Blux!', gameTitle: 'Novo jogo foi adicionado na Blux!', appAfter: ' foi adicionado na Blux.', gameAfter: ' foi adicionado na Blux.' },
-      'pt-PT': { appTitle: 'Nova aplicação foi adicionada na Blux!', gameTitle: 'Novo jogo foi adicionado na Blux!', appAfter: ' foi adicionada na Blux.', gameAfter: ' foi adicionado na Blux.' },
+      'pt-BR': { appTitle: 'Novo app adicionado na Blux!', gameTitle: 'Novo jogo adicionado na Blux!', appAfter: ' foi adicionado na Blux.', gameAfter: ' foi adicionado na Blux.' },
+      'pt-PT': { appTitle: 'Nova aplicação adicionada na Blux!', gameTitle: 'Novo jogo adicionado na Blux!', appAfter: ' foi adicionada na Blux.', gameAfter: ' foi adicionado na Blux.' },
       en: { appTitle: 'New app added to Blux!', gameTitle: 'New game added to Blux!', appAfter: ' was added to Blux.', gameAfter: ' was added to Blux.' },
-      es: { appTitle: '¡Se añadió una nueva app a Blux!', gameTitle: '¡Se añadió un nuevo juego a Blux!', appAfter: ' se añadió a Blux.', gameAfter: ' se añadió a Blux.' }
+      es: { appTitle: '¡Nueva app añadida a Blux!', gameTitle: '¡Nuevo juego añadido a Blux!', appAfter: ' se añadió a Blux.', gameAfter: ' se añadió a Blux.' }
     };
     function showNewItemNotice(app) {
       if (!app) return;
