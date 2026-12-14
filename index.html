@@ -3657,12 +3657,12 @@
         downloadLink.href = apkUrl;
         downloadLink.target = '_blank';
         downloadLink.rel = 'noopener';
+        // ===== MODIFICAÇÃO: exibe o aviso antes de abrir o link externo, para que também apareça no WebView do APK. =====
+        const app = customApps.find(item => item.id === appId);
+        if (app) showDownloadCompleteNotice(app);
         document.body.appendChild(downloadLink);
         downloadLink.click();
         downloadLink.remove();
-        // MODIFICAÇÃO: mostra o aviso após iniciar o download do APK selecionado.
-        const app = customApps.find(item => item.id === appId);
-        if (app) showDownloadCompleteNotice(app);
         return;
       }
       openAppViewer(appId);
