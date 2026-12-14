@@ -115,6 +115,12 @@
     .update-notice-message { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; text-align: left; }
     .update-notice-close { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--blue-light); color: var(--blue); font: inherit; font-size: 23px; line-height: 1; cursor: pointer; }
     .update-notice-close:hover { background: var(--blue); color: #fff; }
+    /* ===== MODIFICAÇÃO: janela centralizada de confirmação e orientação após iniciar um download. ===== */
+    .download-complete-dialog { width: min(520px, 100%); padding: 24px; border-radius: 22px; }
+    .download-complete-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+    .download-complete-title { margin: 0; color: var(--ink); font-size: 21px; font-weight: 800; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
+    .download-complete-message { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; text-align: left; }
+    body.dark-theme .download-complete-dialog { background: var(--white); color: var(--ink); }
     body.dark-theme .update-notice-dialog { border-color: var(--blue); background: var(--white); }
     body.dark-theme .category-open-button { background: var(--white); color: #c4d1e2; }
     body.dark-theme .category-open-button:hover, body.dark-theme .category-open-button[aria-expanded="true"] { background: var(--blue-light); color: #fff; }
@@ -385,6 +391,13 @@
         <!-- MODIFICAÇÃO: substituído Status pela descrição resumida do app ou jogo. --><div class="app-details-row"><dt id="appDetailsDescriptionLabel">Descrição</dt><dd id="appDetailsDescription"></dd></div>
       </dl>
       <div class="dialog-actions"><button class="dialog-button" id="appDetailsUpdateButton" type="button" hidden>Atualizar app</button><!-- MODIFICAÇÃO: removido o botão "Instalar como app"; mantido o botão "Baixar". --><button class="dialog-button primary" id="appDetailsDownloadButton" type="button">Baixar</button></div>
+    </section>
+  </div>
+  <!-- ===== MODIFICAÇÃO: janela informativa exibida após iniciar o download de qualquer app ou jogo. ===== -->
+  <div class="modal-backdrop" id="downloadCompleteModal" hidden>
+    <section class="dialog download-complete-dialog" role="dialog" aria-modal="true" aria-labelledby="downloadCompleteTitle" aria-describedby="downloadCompleteMessage">
+      <div class="download-complete-header"><h2 class="download-complete-title" id="downloadCompleteTitle"></h2><button class="update-notice-close" id="downloadCompleteClose" type="button" aria-label="Fechar">×</button></div>
+      <p class="download-complete-message" id="downloadCompleteMessage">⚠️ Verifique seu gerenciador de arquivos, onde o APK está. Lembre-se de apagar os APKs que ficam no gerenciador de arquivos ao instalar um app ou jogo! ⚠️</p>
     </section>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
@@ -3647,6 +3660,9 @@
         document.body.appendChild(downloadLink);
         downloadLink.click();
         downloadLink.remove();
+        // MODIFICAÇÃO: mostra o aviso após iniciar o download do APK selecionado.
+        const app = customApps.find(item => item.id === appId);
+        if (app) showDownloadCompleteNotice(app);
         return;
       }
       openAppViewer(appId);
@@ -3935,7 +3951,7 @@
     const downloadError = document.getElementById('downloadError');
     function syncBackgroundInert() {
       const drawerOpen = document.getElementById('sideDrawer').classList.contains('open');
-      const modalOpen = !publishModal.hidden || !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden || !document.getElementById("updateNoticeModal").hidden || !document.getElementById("newItemNoticeModal").hidden;
+      const modalOpen = !publishModal.hidden || !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden || !document.getElementById("updateNoticeModal").hidden || !document.getElementById("newItemNoticeModal").hidden || !document.getElementById('downloadCompleteModal').hidden;
       const blockBackground = drawerOpen || modalOpen;
       [document.querySelector('.topbar'), document.getElementById('inicio'), document.querySelector('footer')].forEach(element => { element.inert = blockBackground; });
       document.body.style.overflow = blockBackground ? 'hidden' : '';
@@ -4148,6 +4164,8 @@
       const link = document.createElement('a');
       const safeName = app.name.normalize('NFKD').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'app';
       link.href = url; link.download = `${safeName}.html`; document.body.appendChild(link); link.click(); link.remove();
+      // MODIFICAÇÃO: avisa o usuário assim que o navegador inicia o download do arquivo do app.
+      showDownloadCompleteNotice(app);
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
     async function saveAppDownload(app) {
@@ -4174,6 +4192,8 @@
       if (!app) return;
       try {
         await BlueStoreAPI.downloads.save(app);
+        // MODIFICAÇÃO: informa o usuário após a Blux concluir o fluxo local de download.
+        showDownloadCompleteNotice(app);
       } catch (error) {
         if (error.name === 'AbortError') { render(); return; }
         app.downloaded = false; app.fileHandle = null;
@@ -4220,7 +4240,25 @@
     });
     document.getElementById('updateNoticeClose').addEventListener('click', closeDownloadLinkNotice);
     document.getElementById('newItemNoticeClose').addEventListener('click', closeNewItemNotice);
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!document.getElementById('updateNoticeModal').hidden || !document.getElementById('newItemNoticeModal').hidden) return; if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); else if (!publishModal.hidden && !publishRequestPending) closePublishFlow(); setDrawer(false); } });
+    // ===== MODIFICAÇÃO: aviso centralizado após iniciar o download de qualquer app ou jogo. =====
+    function showDownloadCompleteNotice(app) {
+      if (!app) return;
+      document.getElementById('downloadCompleteTitle').textContent = `${app.name} foi baixado.`;
+      const modal = document.getElementById('downloadCompleteModal');
+      modal.hidden = false;
+      syncBackgroundInert();
+      document.getElementById('downloadCompleteClose').focus();
+    }
+    function closeDownloadCompleteNotice() {
+      const modal = document.getElementById('downloadCompleteModal');
+      if (modal.hidden) return;
+      modal.hidden = true;
+      syncBackgroundInert();
+      if (selectedCustomAppId) focusAppCard(selectedCustomAppId);
+    }
+    document.getElementById('downloadCompleteClose').addEventListener('click', closeDownloadCompleteNotice);
+    // MODIFICAÇÃO: a janela de download não fecha ao clicar fora; fecha apenas pelo botão × ou pela tecla Esc.
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!document.getElementById('downloadCompleteModal').hidden) { closeDownloadCompleteNotice(); return; } if (!document.getElementById('updateNoticeModal').hidden || !document.getElementById('newItemNoticeModal').hidden) return; if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); else if (!publishModal.hidden && !publishRequestPending) closePublishFlow(); setDrawer(false); } });
     const languageToggle = document.getElementById('languageToggle');
     const languageOptions = document.getElementById('languageOptions');
     languageToggle.setAttribute('aria-expanded', String(languageExpanded));
