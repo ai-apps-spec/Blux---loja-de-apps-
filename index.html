@@ -488,6 +488,51 @@
   <footer id="footerText">Blux · Sua próxima descoberta está a um clique.</footer>
   <script>
     const apps = [];
+    /* ===== MODIFICAÇÃO: pilha independente de janelas modais; a abertura de uma janela não fecha as anteriores. ===== */
+    const bluxModalStack = [];
+    function raiseBluxModal(modal) {
+      if (!modal) return;
+      const existingIndex = bluxModalStack.indexOf(modal);
+      if (existingIndex !== -1) bluxModalStack.splice(existingIndex, 1);
+      bluxModalStack.push(modal);
+      bluxModalStack.forEach((item, index) => { item.style.zIndex = String(31 + index); });
+      syncBackgroundInert();
+    }
+    function releaseBluxModal(modal) {
+      if (!modal) return;
+      const existingIndex = bluxModalStack.indexOf(modal);
+      if (existingIndex !== -1) bluxModalStack.splice(existingIndex, 1);
+      modal.style.removeProperty('z-index');
+      bluxModalStack.forEach((item, index) => { item.style.zIndex = String(31 + index); });
+      syncBackgroundInert();
+    }
+    function focusTopBluxModal() {
+      const topModal = bluxModalStack[bluxModalStack.length - 1];
+      const focusable = topModal?.querySelector('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      focusable?.focus();
+    }
+    // Ordena todas as janelas visíveis, inclusive as abertas por avisos ou por ações posteriores.
+    const bluxModalObserver = new MutationObserver(records => {
+      const changed = new Set(records.map(record => record.target));
+      changed.forEach(modal => {
+        if (modal.hidden) releaseBluxModal(modal);
+        else raiseBluxModal(modal);
+      });
+      if (changed.size && bluxModalStack.length) focusTopBluxModal();
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      bluxModalObserver.observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+      if (!modal.hidden) raiseBluxModal(modal);
+    });
+    // Cliques em uma janela coberta não podem ativar controles nem fechar essa janela de trás.
+    document.addEventListener('click', event => {
+      const clickedModal = event.target.closest?.('.modal-backdrop');
+      if (clickedModal && bluxModalStack[bluxModalStack.length - 1] !== clickedModal) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    /* ===== FIM DA MODIFICAÇÃO: pilha de janelas. ===== */
     // ===== MODIFICAÇÃO: bloqueio de cópia restrito à versão APK/WebView Android; nomes dos apps e jogos permanecem copiáveis. =====
     (() => {
       const userAgent = navigator.userAgent || '';
@@ -4704,7 +4749,23 @@
     }
     document.getElementById('downloadCompleteClose').addEventListener('click', closeDownloadCompleteNotice);
     // MODIFICAÇÃO: a janela de download não fecha ao clicar fora; fecha apenas pelo botão × ou pela tecla Esc.
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!document.getElementById('downloadCompleteModal').hidden) { closeDownloadCompleteNotice(); return; } if (!document.getElementById('updateNoticeModal').hidden || !document.getElementById('newItemNoticeModal').hidden) return; if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); setDrawer(false); } });
+    /* ===== MODIFICAÇÃO: Escape só pode agir sobre a janela modal que estiver visualmente no topo. ===== */
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const topModal = bluxModalStack[bluxModalStack.length - 1];
+      if (topModal) {
+        if (topModal.id === 'downloadCompleteModal') closeDownloadCompleteNotice();
+        else if (topModal.id === 'categoriesModal') setCategoriesModalOpen(false, true);
+        else if (topModal.id === 'appDetailsModal') closeAppDetails();
+        else if (topModal.id === 'downloadModal') closeDownloadConfirmation();
+        else if (topModal.id === 'updateModal') closeUpdateFlow();
+        // Avisos e a saudação natalina seguem as regras de fechamento próprias sem afetar modais atrás deles.
+        return;
+      }
+      if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; }
+      setDrawer(false);
+    });
+    /* ===== FIM DA MODIFICAÇÃO: Escape respeita a pilha de janelas. ===== */
     const languageToggle = document.getElementById('languageToggle');
     const languageOptions = document.getElementById('languageOptions');
     languageToggle.setAttribute('aria-expanded', String(languageExpanded));
