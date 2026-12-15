@@ -43,6 +43,8 @@
     button, button *, a, a *, label, label *, select, select *, .custom-published-card, .custom-published-card * { cursor: pointer; }
     input[type="text"], input[type="search"], input[type="url"], input[type="number"], textarea { cursor: text; }
     button { cursor: pointer; }
+    /* ===== MODIFICAÇÃO (Ano Novo): faixa de estrelinhas e brilhos dourados, prata e azuis sob a barra superior (substitui o cordão natalino). ===== */
+    .topbar::after { content: ""; position: absolute; pointer-events: none; left: 8%; right: 8%; bottom: -5px; height: 10px; opacity: .9; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='10' viewBox='0 0 44 10'%3E%3Cpath d='M6 1l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23e4bc64'/%3E%3Ccircle cx='22' cy='5' r='1.4' fill='%238fc2ff'/%3E%3Cpath d='M36 2l.8 2.2 2.2.8-2.2.8L36 8l-.8-2.2L33 5l2.2-.8z' fill='%23c9d6e8'/%3E%3C/svg%3E") 0 0 / 44px 10px repeat-x; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
     .topbar {
       height: 76px;
       display: flex;
@@ -57,6 +59,8 @@
       z-index: 5;
     }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 21px; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
+    /* ===== MODIFICAÇÃO (Ano Novo): brilho dourado em SVG ao lado da logo (substitui o ✦ natalino). ===== */
+    .brand::after { content: ""; width: 13px; height: 13px; margin-left: -5px; align-self: flex-start; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23e4bc64'/%3E%3C/svg%3E") center / contain no-repeat; }
     .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(145deg, #3c91ff, #1256ca); display: grid; place-items: center; color: white; font-size: 22px; box-shadow: 0 7px 15px #1769e044; }
     /* MODIFICAÇÃO: ajuste da imagem do ícone da marca. */ .brand-mark img { width: 100%; height: 100%; display: block; border-radius: inherit; object-fit: cover; }
     .search-wrap { position: relative; width: min(430px, 45vw); }
@@ -87,6 +91,8 @@
     main { width: min(1120px, 90%); margin: 35px auto 70px; }
     .hero { min-height: 275px; border-radius: 24px; padding: 43px 50px; display: flex; align-items: center; justify-content: space-between; overflow: hidden; color: white; background: linear-gradient(115deg, #1769e0, #408cf0 65%, #72b6ff); position: relative; box-shadow: 0 18px 40px #1769e026; }
     .hero::after { content: ""; position: absolute; width: 300px; height: 300px; border: 1px solid #ffffff32; border-radius: 50%; right: 9%; top: -74px; box-shadow: 0 0 0 36px #ffffff0c, 0 0 0 72px #ffffff0a; }
+    /* ===== MODIFICAÇÃO (Ano Novo): fogos de artifício em SVG no banner (substituem as luzes natalinas). ===== */
+    .hero::before { content: ""; position: absolute; z-index: 1; top: 14px; right: 22%; width: 150px; height: 96px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='96' viewBox='0 0 150 96'%3E%3Cg stroke-linecap='round' stroke-width='2.2'%3E%3Cg stroke='%23ffe29a'%3E%3Cpath d='M44 48V30M44 48V66M44 48H26M44 48H62M44 48L31 35M44 48L57 35M44 48L31 61M44 48L57 61'/%3E%3C/g%3E%3Cg stroke='%23bfe0ff' transform='translate(70 -8)'%3E%3Cpath d='M44 48V36M44 48V60M44 48H32M44 48H56M44 48L35 39M44 48L53 39M44 48L35 57M44 48L53 57'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23ffe29a'%3E%3Ccircle cx='44' cy='48' r='3'/%3E%3Ccircle cx='20' cy='20' r='1.8'/%3E%3Ccircle cx='70' cy='18' r='1.5'/%3E%3Ccircle cx='28' cy='82' r='1.6'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='114' cy='40' r='2.6'/%3E%3Ccircle cx='132' cy='14' r='1.6'/%3E%3Ccircle cx='96' cy='80' r='1.8'/%3E%3Ccircle cx='140' cy='72' r='1.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 5px #fff9); }
     .hero-copy { position: relative; z-index: 1; max-width: 570px; }
     .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 1.6px; font-weight: 800; opacity: .84; }
     h1 { margin: 12px 0 12px; font-size: clamp(30px, 4vw, 43px); line-height: 1.08; letter-spacing: -1.6px; }
@@ -96,6 +102,8 @@
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 35px 0 18px; }
     .section-head h2 { font-size: 22px; margin: 0; letter-spacing: -.5px; }
     .section-head p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+    /* ===== MODIFICAÇÃO: instrução abaixo do texto introdutório, alinhada à esquerda e em negrito. ===== */
+    .section-head .card-instructions { margin: 7px 0 0; font-weight: 700; text-align: left; }
     .categories { display: flex; gap: 9px; flex-wrap: wrap; }
     /* ===== MODIFICAÇÃO: filtros de categoria agora são abertos em uma janela centralizada. ===== */
     .category-filter-row { display: flex; justify-content: flex-start; margin: 0 0 18px; }
@@ -120,6 +128,19 @@
     .download-complete-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
     .download-complete-title { margin: 0; color: var(--ink); font-size: 21px; font-weight: 800; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
     .download-complete-message { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; text-align: left; }
+    /* ===== MODIFICAÇÃO: estilos exclusivos da janela de boas-vindas natalina e de Ano Novo. ===== */
+    .holiday-welcome-backdrop { z-index: 60; }
+    .holiday-welcome-dialog { position: relative; width: min(460px, 100%); padding: 48px 32px 36px; border: 3px solid transparent; border-radius: 24px; background: linear-gradient(var(--white), var(--white)) padding-box, linear-gradient(135deg, #d74343 0%, #2e9b61 38%, #e4bc64 68%, #1769e0 100%) border-box; box-shadow: 0 20px 60px rgba(13, 31, 56, .28); }
+    .holiday-welcome-dialog::before { display: none; }
+    .holiday-welcome-title { margin: 0; color: var(--ink); font-size: clamp(23px, 5vw, 30px); font-weight: 850; line-height: 1.25; text-align: center; }
+    .holiday-welcome-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 11px; background: var(--blue-light); color: var(--blue); font: inherit; font-size: 23px; line-height: 1; cursor: pointer; }
+    .holiday-welcome-close:hover { background: var(--blue); color: #fff; }
+    body.dark-theme .holiday-welcome-dialog { background: linear-gradient(var(--white), var(--white)) padding-box, linear-gradient(135deg, #e15a5a 0%, #43ad77 38%, #e4bc64 68%, #4c8fe6 100%) border-box; }
+    body.dark-theme .holiday-welcome-title { color: var(--ink); }
+    body.dark-theme .holiday-welcome-close { background: #203d63; color: #b8d5ff; }
+    @media (max-width: 600px) { .holiday-welcome-dialog { padding: 48px 24px 30px; } }
+    .holiday-welcome-backdrop[hidden] { display: none; }
+    /* ===== FIM DA MODIFICAÇÃO: estilos da janela de boas-vindas. ===== */
     body.dark-theme .download-complete-dialog { background: var(--white); color: var(--ink); }
     body.dark-theme .update-notice-dialog { border-color: var(--blue); background: var(--white); }
     body.dark-theme .category-open-button { background: var(--white); color: #c4d1e2; }
@@ -127,8 +148,9 @@
     body.dark-theme .category-dialog { background: var(--white); color: var(--ink); }
     .chip { border: 1px solid var(--line); color: #53657d; background: white; border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 650; transition: .18s; }
     .chip:hover, .chip.active { color: white; border-color: var(--blue); background: var(--blue); }
-    .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .app-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 18px; padding: 18px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    /* ===== MODIFICAÇÃO: padroniza a altura dos cards em cada linha, independentemente do tamanho da descrição. ===== */
+    .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+    .app-card { min-width: 0; height: 100%; box-sizing: border-box; background: white; border: 1px solid var(--line); border-radius: 18px; padding: 18px; transition: transform .2s, box-shadow .2s, border-color .2s; }
     .app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #d8e7fc; }
     .app-top { display: flex; align-items: center; gap: 12px; }
     .app-icon { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 16px; display: grid; place-items: center; font-size: 27px; }
@@ -149,6 +171,31 @@
     .install { border: 0; background: var(--blue-light); color: var(--blue); border-radius: 9px; font-size: 12px; font-weight: 750; padding: 8px 13px; transition: .2s; }
     .install:hover { background: var(--blue); color: white; }
     .install.installed { background: #edf2f7; color: #66768c; }
+    /* ===== MODIFICAÇÃO (Ano Novo): detalhes dourados nos cards e botões (somente visual, sem alterar comportamento). ===== */
+    .app-card { position: relative; }
+    .app-card::after { content: ""; position: absolute; top: 10px; right: 12px; width: 11px; height: 11px; pointer-events: none; opacity: 0; transform: scale(.4) rotate(-30deg); transition: opacity .25s, transform .25s; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23e4bc64'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .app-card:hover { border-color: #e4bc64; box-shadow: 0 12px 36px rgba(32, 81, 145, .09), 0 0 0 3px rgba(228, 188, 100, .16); }
+    .app-card:hover::after { opacity: 1; transform: scale(1) rotate(0); }
+    .install:hover, .custom-download:hover { background: linear-gradient(120deg, #1769e0 0%, #2f83f3 55%, #c9962f 140%); color: white; box-shadow: 0 4px 12px rgba(228, 188, 100, .45); }
+    .chip:hover, .chip.active { box-shadow: inset 0 -2px 0 #e4bc64; }
+    /* ===== MODIFICAÇÃO (Natal + Ano Novo): decoração em SVG espalhada por cards, menu lateral, janelas, títulos de seção e rodapé. Apenas visual: tudo com pointer-events: none e fora da área de texto/botões. ===== */
+    /* --- Cards de apps e jogos: fio de luzes natalinas com estrelinhas na borda superior --- */
+    .app-card::before { content: ""; position: absolute; z-index: 1; top: -1px; left: 20px; right: 20px; height: 10px; pointer-events: none; opacity: .95; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'%3E%3Cpath d='M0 2Q9 8 18 2Q27 8 36 2Q45 8 54 2Q63 8 72 2' fill='none' stroke='%237c8aa0' stroke-width='1'/%3E%3Crect x='8' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='9' cy='8' r='2.5' fill='%23e5484d'/%3E%3Ccircle cx='8.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='26' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='27' cy='8' r='2.5' fill='%23f0c24b'/%3E%3Ccircle cx='26.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='44' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='45' cy='8' r='2.5' fill='%2335a36a'/%3E%3Ccircle cx='44.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='62' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='63' cy='8' r='2.5' fill='%235aa9ff'/%3E%3Ccircle cx='62.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Cpath d='M18 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M36 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M54 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3C/svg%3E") 0 0 / 60px 10px repeat-x; }
+    /* --- Menu lateral: fio de luzes sob o cabeçalho e brilho junto ao título --- */
+    .drawer-header { position: relative; }
+    .drawer-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 12px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'%3E%3Cpath d='M0 2Q9 8 18 2Q27 8 36 2Q45 8 54 2Q63 8 72 2' fill='none' stroke='%237c8aa0' stroke-width='1'/%3E%3Crect x='8' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='9' cy='8' r='2.5' fill='%23e5484d'/%3E%3Ccircle cx='8.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='26' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='27' cy='8' r='2.5' fill='%23f0c24b'/%3E%3Ccircle cx='26.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='44' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='45' cy='8' r='2.5' fill='%2335a36a'/%3E%3Ccircle cx='44.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='62' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='63' cy='8' r='2.5' fill='%235aa9ff'/%3E%3Ccircle cx='62.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Cpath d='M18 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M36 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M54 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3C/svg%3E") 0 0 / 72px 12px repeat-x; }
+    #drawerTitle::after { content: ""; display: inline-block; width: 17px; height: 17px; margin-left: 8px; vertical-align: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='10.4' y='19.5' width='3.2' height='3.5' rx='.6' fill='%238a5a3b'/%3E%3Cpolygon points='12,3 17,10 14.6,10 19.5,16.5 15.8,16.5 21,20.5 3,20.5 8.2,16.5 4.5,16.5 9.4,10 7,10' fill='%232f9e62'/%3E%3Ccircle cx='12' cy='2.8' r='2' fill='%23f0c24b'/%3E%3Ccircle cx='10.2' cy='13' r='1.1' fill='%23e5484d'/%3E%3Ccircle cx='14.2' cy='17.2' r='1.1' fill='%235aa9ff'/%3E%3Ccircle cx='9' cy='17.6' r='1' fill='%23f0c24b'/%3E%3C/svg%3E") center / contain no-repeat; }
+    /* --- Janelas (diálogos): fio de luzes no topo e brilho dourado ao lado do título --- */
+    .dialog { position: relative; }
+    .dialog::before { content: ""; position: absolute; z-index: 1; top: 0; left: 18px; right: 18px; height: 12px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'%3E%3Cpath d='M0 2Q9 8 18 2Q27 8 36 2Q45 8 54 2Q63 8 72 2' fill='none' stroke='%237c8aa0' stroke-width='1'/%3E%3Crect x='8' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='9' cy='8' r='2.5' fill='%23e5484d'/%3E%3Ccircle cx='8.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='26' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='27' cy='8' r='2.5' fill='%23f0c24b'/%3E%3Ccircle cx='26.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='44' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='45' cy='8' r='2.5' fill='%2335a36a'/%3E%3Ccircle cx='44.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='62' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='63' cy='8' r='2.5' fill='%235aa9ff'/%3E%3Ccircle cx='62.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Cpath d='M18 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M36 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M54 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3C/svg%3E") 0 0 / 72px 12px repeat-x; }
+    .dialog-header h2::after, .update-notice-title::after, .download-complete-title::after { content: ""; display: inline-block; width: 15px; height: 15px; margin-left: 8px; vertical-align: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23e4bc64'/%3E%3C/svg%3E") center / contain no-repeat; }
+    /* --- Títulos de seção: árvore antes e fogos depois do título --- */
+    .section-head h2::before { content: ""; display: inline-block; width: 21px; height: 21px; margin-right: 8px; vertical-align: -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='10.4' y='19.5' width='3.2' height='3.5' rx='.6' fill='%238a5a3b'/%3E%3Cpolygon points='12,3 17,10 14.6,10 19.5,16.5 15.8,16.5 21,20.5 3,20.5 8.2,16.5 4.5,16.5 9.4,10 7,10' fill='%232f9e62'/%3E%3Ccircle cx='12' cy='2.8' r='2' fill='%23f0c24b'/%3E%3Ccircle cx='10.2' cy='13' r='1.1' fill='%23e5484d'/%3E%3Ccircle cx='14.2' cy='17.2' r='1.1' fill='%235aa9ff'/%3E%3Ccircle cx='9' cy='17.6' r='1' fill='%23f0c24b'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .section-head h2::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg stroke='%23e4bc64' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23e4bc64'/%3E%3Ccircle cx='12' cy='12' r='.1' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat; }
+    /* --- Rodapé: fio de luzes na borda superior e fileira de ornamentos (árvores, fogos, floco) abaixo do texto --- */
+    footer { position: relative; }
+    footer::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'%3E%3Cpath d='M0 2Q9 8 18 2Q27 8 36 2Q45 8 54 2Q63 8 72 2' fill='none' stroke='%237c8aa0' stroke-width='1'/%3E%3Crect x='8' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='9' cy='8' r='2.5' fill='%23e5484d'/%3E%3Ccircle cx='8.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='26' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='27' cy='8' r='2.5' fill='%23f0c24b'/%3E%3Ccircle cx='26.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='44' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='45' cy='8' r='2.5' fill='%2335a36a'/%3E%3Ccircle cx='44.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Crect x='62' y='4.6' width='2' height='1.8' fill='%236b7a90'/%3E%3Ccircle cx='63' cy='8' r='2.5' fill='%235aa9ff'/%3E%3Ccircle cx='62.2' cy='7.2' r='.7' fill='%23fff' opacity='.7'/%3E%3Cpath d='M18 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M36 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3Cpath d='M54 0l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z' fill='%23e4bc64'/%3E%3C/svg%3E") 0 0 / 72px 12px repeat-x; }
+    footer::after { content: ""; display: block; width: 152px; height: 24px; margin: 12px auto 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='24' viewBox='0 0 152 24'%3E%3Cg transform='translate(2 0) scale(1)'%3E%3Crect x='10.4' y='19.5' width='3.2' height='3.5' rx='.6' fill='%238a5a3b'/%3E%3Cpolygon points='12,3 17,10 14.6,10 19.5,16.5 15.8,16.5 21,20.5 3,20.5 8.2,16.5 4.5,16.5 9.4,10 7,10' fill='%232f9e62'/%3E%3Ccircle cx='12' cy='2.8' r='2' fill='%23f0c24b'/%3E%3Ccircle cx='10.2' cy='13' r='1.1' fill='%23e5484d'/%3E%3Ccircle cx='14.2' cy='17.2' r='1.1' fill='%235aa9ff'/%3E%3Ccircle cx='9' cy='17.6' r='1' fill='%23f0c24b'/%3E%3C/g%3E%3Cg transform='translate(30 5) scale(0.6)'%3E%3Cpath d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23e4bc64'/%3E%3C/g%3E%3Cg transform='translate(50 0) scale(1)'%3E%3Cg stroke='%23e4bc64' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23e4bc64'/%3E%3Ccircle cx='12' cy='12' r='.1' fill='%23fff'/%3E%3C/g%3E%3Cg transform='translate(80 2) scale(0.85)'%3E%3Cg stroke='%238fc2ff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10'/%3E%3Cpath d='M9.6 3.8L12 6l2.4-2.2M9.6 20.2L12 18l2.4 2.2' stroke-width='1.3' fill='none'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(108 5) scale(0.6)'%3E%3Cpath d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23e4bc64'/%3E%3C/g%3E%3Cg transform='translate(126 0) scale(1)'%3E%3Crect x='10.4' y='19.5' width='3.2' height='3.5' rx='.6' fill='%238a5a3b'/%3E%3Cpolygon points='12,3 17,10 14.6,10 19.5,16.5 15.8,16.5 21,20.5 3,20.5 8.2,16.5 4.5,16.5 9.4,10 7,10' fill='%232f9e62'/%3E%3Ccircle cx='12' cy='2.8' r='2' fill='%23f0c24b'/%3E%3Ccircle cx='10.2' cy='13' r='1.1' fill='%23e5484d'/%3E%3Ccircle cx='14.2' cy='17.2' r='1.1' fill='%235aa9ff'/%3E%3Ccircle cx='9' cy='17.6' r='1' fill='%23f0c24b'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
     .empty { grid-column: 1/-1; padding: 40px; text-align: center; color: var(--muted); background: white; border: 1px dashed #cbd8e8; border-radius: 16px; }
     .banner { margin-top: 32px; background: white; border: 1px solid var(--line); border-radius: 18px; padding: 21px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .banner strong { display: block; font-size: 15px; margin-bottom: 5px; }
@@ -231,15 +278,17 @@
     .download-dialog { width: min(400px, 100%); text-align: center; }
     .download-dialog h3 { margin: 4px 0 28px; font-size: 19px; }
     .custom-app-icon { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 16px; object-fit: cover; background: #eaf3ff; }
-    .custom-app-meta { min-height: 40px; margin: 12px 0 14px; color: #66768c; font-size: 12px; line-height: 1.55; }
+    /* ===== MODIFICAÇÃO: descrições dos cards ocupam sempre o mesmo espaço e são resumidas; o texto completo permanece nos detalhes ao tocar no card. ===== */
+    .custom-app-meta { display: -webkit-box; min-width: 0; height: 40px; min-height: 40px; margin: 12px 0 14px; overflow: hidden; color: #66768c; font-size: 12px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
     .custom-app-category { display: inline-flex; width: fit-content; margin-top: 10px; border-radius: 999px; padding: 4px 9px; background: var(--blue-light); color: var(--blue); font-size: 11px; font-weight: 750; }
     .custom-card-download { border: 0; border-radius: 9px; padding: 8px 12px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 750; cursor: pointer; }
     .custom-card-download:hover { background: #1054bd; }
     .custom-download { border: 0; border-radius: 9px; padding: 8px 13px; background: var(--blue-light); color: var(--blue); font-size: 12px; font-weight: 750; }
-    .custom-published-card { cursor: pointer; }
+    /* ===== MODIFICAÇÃO: todos os apps/jogos publicados seguem a mesma altura e mantêm ações alinhadas no rodapé. ===== */
+    .custom-published-card { display: flex; flex-direction: column; min-width: 0; height: 100%; box-sizing: border-box; cursor: pointer; }
     .custom-published-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .custom-published-card.is-selected { border: 2px solid #fff; outline: 2px solid #1769e0; outline-offset: 1px; box-shadow: 0 0 0 4px #1769e022, var(--shadow); }
-    .custom-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+    .custom-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-top: auto; }
     /* ===== MODIFICAÇÃO: no APK, impede seleção/cópia da página e libera somente nomes de apps/jogos. ===== */
     html.blux-apk-copy-guard, html.blux-apk-copy-guard body, html.blux-apk-copy-guard body * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }
     html.blux-apk-copy-guard input, html.blux-apk-copy-guard textarea, html.blux-apk-copy-guard [contenteditable="true"] { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
@@ -330,39 +379,7 @@
       <button class="language-option theme-option" id="darkThemeOption" type="button" data-theme="dark">Escuro</button>
     </div>
   </aside>
-  <div class="modal-backdrop" id="publishModal" hidden>
-    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-      <div id="publishWizard">
-        <div class="dialog-header"><h2 id="dialogTitle">Publicar app</h2><button class="dialog-close" id="publishClose" type="button" aria-label="Fechar">×</button></div>
-        <div class="dialog-step" id="publishStep1">
-          <h3 id="step1Title">Dados do aplicativo</h3>
-          <label class="form-field"><span id="fileLabel">Arquivo index.html</span><input id="htmlFile" type="file" accept=".html,text/html" required><span class="validation-message" id="fileError"></span></label>
-          <label class="form-field"><span id="appNameLabel">Nome do app</span><input id="appNameInput" type="text" maxlength="60" required></label>
-          <div class="dialog-actions"><button class="dialog-button primary" id="step1Next" type="button" hidden>Próximo</button></div>
-        </div>
-        <div class="dialog-step" id="publishStep2" hidden>
-          <h3 id="step2Title">Detalhes do aplicativo</h3>
-          <label class="form-field"><span id="versionLabel">Versão</span><input id="versionInput" type="text" maxlength="20" placeholder="1.0.0" required></label>
-          <div class="form-field"><span id="iconLabel">Ícone do app</span><div class="icon-file-picker"><span class="icon-file-button" id="iconFileButton">Escolher imagem</span><span class="icon-file-name" id="iconFileName" aria-live="polite">Nenhuma imagem selecionada</span><input id="iconInput" type="file" accept="image/*" required aria-labelledby="iconLabel"></div></div>
-          <label class="form-field"><span id="packageLabel">Nome do pacote</span><input id="packageInput" type="text" maxlength="100" placeholder="com.exemplo.app" required></label>
-          <label class="form-field"><span id="categoryLabel">Categoria</span><input id="categoryInput" type="text" maxlength="50" required></label>
-          <p class="validation-message" id="detailsError"></p>
-          <div class="dialog-actions"><button class="dialog-button primary" id="step2Next" type="button" hidden>Próximo</button></div>
-        </div>
-        <div class="dialog-step" id="publishStep3" hidden>
-          <h3 id="confirmPublishText">Deseja publicar esse app?</h3>
-          <div class="publish-summary" id="publishSummary"></div>
-          <p class="validation-message" id="publishError" aria-live="polite" hidden></p>
-          <div class="dialog-actions"><button class="dialog-button" id="publishNo" type="button">Não</button><button class="dialog-button primary" id="publishYes" type="button">Sim</button></div>
-        </div>
-      </div>
-      <div class="dialog-view" id="cancelConfirmView" hidden>
-        <button class="cancel-back" id="cancelBack" type="button">← Voltar</button>
-        <h3 id="cancelQuestion">Deseja cancelar?</h3>
-        <div class="dialog-actions"><button class="dialog-button primary" id="cancelOk" type="button">Ok</button></div>
-      </div>
-    </section>
-  </div>
+  <!-- ===== MODIFICAÇÃO: formulário/modal de publicação manual removido; o catálogo e os destaques permanecem. ===== -->
   <div class="modal-backdrop" id="downloadModal" hidden>
     <section class="dialog download-dialog" role="dialog" aria-modal="true" aria-labelledby="downloadQuestion">
       <h3 id="downloadQuestion">Baixar esse app?</h3>
@@ -398,10 +415,19 @@
     </section>
   </div>
   <!-- ===== MODIFICAÇÃO: janela informativa exibida após iniciar o download de qualquer app ou jogo. ===== -->
+  <!-- ===== MODIFICAÇÃO: janela de boas-vindas exibida a cada entrada na Blux após 1,5 s; só fecha pelo botão X. ===== -->
+  <div class="modal-backdrop holiday-welcome-backdrop" id="holidayWelcomeModal" hidden>
+    <section class="dialog holiday-welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="holidayWelcomeTitle">
+      <button class="holiday-welcome-close" id="holidayWelcomeClose" type="button" aria-label="Fechar">×</button>
+      <h2 class="holiday-welcome-title" id="holidayWelcomeTitle">Feliz natal e ano novo!</h2>
+    </section>
+  </div>
+  <!-- ===== FIM DA MODIFICAÇÃO: janela de boas-vindas. ===== -->
   <div class="modal-backdrop" id="downloadCompleteModal" hidden>
     <section class="dialog download-complete-dialog" role="dialog" aria-modal="true" aria-labelledby="downloadCompleteTitle" aria-describedby="downloadCompleteMessage">
       <div class="download-complete-header"><h2 class="download-complete-title" id="downloadCompleteTitle"></h2><button class="update-notice-close" id="downloadCompleteClose" type="button" aria-label="Fechar">×</button></div>
-      <p class="download-complete-message" id="downloadCompleteMessage">⚠️ Verifique seu gerenciador de arquivos, onde o APK está. Lembre-se de apagar os APKs que ficam no gerenciador de arquivos ao instalar um app ou jogo! ⚠️</p>
+      <!-- ===== MODIFICAÇÃO: texto de orientação do download é localizado conforme o idioma selecionado. ===== -->
+      <p class="download-complete-message" id="downloadCompleteMessage">⚠️ Confira o gerenciador de arquivos para localizar o APK. Depois de instalar o app ou jogo, lembre-se de apagar o arquivo APK. ⚠️</p>
     </section>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
@@ -452,7 +478,7 @@
       <!-- MODIFICAÇÃO: ícone de destaque substituído pela imagem enviada. --><div class="hero-art" aria-hidden="true"><img data-blux-brand-icon alt=""></div>
     </section>
     <section aria-labelledby="popular-title">
-      <div class="section-head"><div><h2 id="popular-title">Aplicativos populares</h2><p id="popularDescription">Uma seleção para você começar a explorar.</p></div></div>
+      <div class="section-head"><div><h2 id="popular-title">Aplicativos populares</h2><p id="popularDescription">Uma seleção para você começar a explorar.</p><!-- ===== MODIFICAÇÃO: instrução para abrir os detalhes do card. ===== --><p class="card-instructions" id="cardInstructions">Clique sobre o card dos apps ou jogos para ver mais.</p></div></div>
       <!-- ===== MODIFICAÇÃO: botão de categorias à esquerda e filtros dentro do diálogo centralizado. ===== -->
       <div class="category-filter-row"><button class="category-open-button" id="categoryOpenButton" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="categoriesModal"><span id="categoryOpenLabel">Categorias</span><span class="category-open-chevron" aria-hidden="true">⌄</span></button></div>
       <div class="app-grid" id="appGrid" style="margin-top:18px"></div>
@@ -590,8 +616,13 @@
       en: { appTitle: 'New app added to Blux!', gameTitle: 'New game added to Blux!', appAfter: ' was added to Blux.', gameAfter: ' was added to Blux.' },
       es: { appTitle: '¡Nueva app añadida a Blux!', gameTitle: '¡Nuevo juego añadido a Blux!', appAfter: ' se añadió a Blux.', gameAfter: ' se añadió a Blux.' }
     };
-    function showNewItemNotice(app) {
-      if (!app) return;
+    // ===== MODIFICAÇÃO: fila de avisos para novos apps/jogos do catálogo e publicações feitas pelo usuário. =====
+    const pendingNewItemNotices = [];
+    let activeNewItemNotice = null;
+    function showNextNewItemNotice() {
+      if (activeNewItemNotice || !pendingNewItemNotices.length || !document.getElementById('updateNoticeModal').hidden) return;
+      activeNewItemNotice = pendingNewItemNotices.shift();
+      const app = activeNewItemNotice;
       const category = String(app.category || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
       const isGame = /(^|[^a-z])(jogo|jogos|game|games|juego|juegos)([^a-z]|$)/.test(category);
       const copy = NEW_ITEM_NOTICE_COPY[currentLanguage] || NEW_ITEM_NOTICE_COPY['pt-BR'];
@@ -603,9 +634,16 @@
       syncBackgroundInert();
       document.getElementById('newItemNoticeClose').focus();
     }
+    function showNewItemNotice(app) {
+      if (!app) return;
+      pendingNewItemNotices.push(app);
+      showNextNewItemNotice();
+    }
     function closeNewItemNotice() {
       document.getElementById('newItemNoticeModal').hidden = true;
+      activeNewItemNotice = null;
       syncBackgroundInert();
+      showNextNewItemNotice();
     }
     const getFeaturedDownloadLinks = () => ({
       [FEATURED_LOCAL_APP_ID]: FEATURED_MINHA_LISTA_APK_URL,
@@ -662,6 +700,7 @@
       activeDownloadLinkNotice = null;
       syncBackgroundInert();
       if (pendingDownloadLinkNotices.length) showNextDownloadLinkNotice();
+      else showNextNewItemNotice();
     }
 
     document.querySelectorAll('[data-blux-brand-icon]').forEach(image => { image.src = BLUX_BRAND_ICON_DATA; });
@@ -3811,14 +3850,32 @@
       ), htmlContent: '', htmlUrl: null, downloaded: false, fileHandle: null
     };
     const FEATURED_LOCAL_APPS = [FEATURED_LOCAL_APP, FEATURED_BLOCKWAY_APP, FEATURED_DICTIONARY_APP, FEATURED_GOAL_RUSH_APP, FEATURED_PLANEJAR_ESTUDOS_APP];
+    // ===== MODIFICAÇÃO: registra quais destaques já foram apresentados, sem repetir o aviso em cada abertura. =====
+    const FEATURED_CATALOG_NOTICE_KEY = 'blux-featured-catalog-notice-v1';
+    const LEGACY_FEATURED_CATALOG_IDS = ['bluestore-featured-minha-lista-v1', 'blux-featured-blockway-v1', 'bluestore-featured-minha-lista-v2-dicionario', 'blux-featured-goal-rush-v1'];
+    function announceNewFeaturedCatalogApps() {
+      let previousIds = LEGACY_FEATURED_CATALOG_IDS;
+      try {
+        const savedIds = localStorage.getItem(FEATURED_CATALOG_NOTICE_KEY);
+        if (savedIds !== null) {
+          const parsedIds = JSON.parse(savedIds);
+          if (Array.isArray(parsedIds)) previousIds = parsedIds;
+        }
+        const currentIds = FEATURED_LOCAL_APPS.map(app => app.id);
+        localStorage.setItem(FEATURED_CATALOG_NOTICE_KEY, JSON.stringify(currentIds));
+        const previousIdSet = new Set(previousIds);
+        FEATURED_LOCAL_APPS.filter(app => !previousIdSet.has(app.id)).forEach(showNewItemNotice);
+      } catch (error) {
+        const previousIdSet = new Set(previousIds);
+        FEATURED_LOCAL_APPS.filter(app => !previousIdSet.has(app.id)).forEach(showNewItemNotice);
+      }
+    }
 
     let customApps = [...FEATURED_LOCAL_APPS];
     let appDatabasePromise = null;
-    let pendingPublication = {};
     let selectedDownloadAppId = null;
     let selectedCustomAppId = null;
     let selectedUpdateAppId = null;
-    let publishRequestPending = false;
     let downloadPreparationToken = 0;
     const grid = document.getElementById('appGrid');
     const search = document.getElementById('search');
@@ -3826,10 +3883,11 @@
     const searchMarqueeTrack = document.getElementById('searchMarqueeTrack');
     const searchMarqueeText = document.getElementById('searchMarqueeText');
     const searchMarqueeCopy = document.getElementById('searchMarqueeCopy');
+    // ===== MODIFICAÇÃO: textos adicionais da interface localizados nos quatro idiomas disponíveis. =====
     const translations = {
-      'pt-BR': { title: 'Blux — Loja de aplicativos', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicativos ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'Os apps certos para<br>o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e se divertir — tudo em um só lugar.', popular: 'Aplicativos populares', popularDescription: 'Uma seleção para você começar a explorar.', categories: 'Categorias', all: 'Todos', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Nenhum aplicativo cadastrado ainda.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra seus próximos aplicativos favoritos.', explore: 'Explorar apps', footer: 'Blux · Sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionado ✓', downloadLoadError: 'Não foi possível carregar o app. Tente novamente.', downloadPreparing: 'Carregando app...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados do aplicativo', fileLabel: 'Arquivo index.html', nameLabel: 'Nome do app', next: 'Próximo', step2Title: 'Detalhes do aplicativo', versionLabel: 'Versão', descriptionLabel: 'Descrição' /* MODIFICAÇÃO: rótulo em português do Brasil. */, yes: 'Sim', no: 'Não', iconLabel: 'Ícone do app', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esse app?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Baixar esse app?', updateApp: 'Atualizar app', updateTitle: 'Atualize seu app', updateVersionLabel: 'Versão do app', updateFileLabel: 'Arquivo index.html', updateCancel: 'Cancelar', updateSuccess: 'App atualizado na Blux.', downloadButton: 'Baixar', installed: 'Instalado ✓', notInstalled: 'Não instalado', fileError: 'Selecione um arquivo chamado index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'App publicado na Blux.', publishPending: 'Publicando…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Arquivo do app baixado pelo navegador.',storageError: 'Não foi possível salvar este app neste navegador.', emptyCatalog: 'Nenhum aplicativo cadastrado ainda.', pwaInstall: 'Instalar como app', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Compartilhar e depois em "Adicionar à Tela de Início".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar app" ou "Adicionar à tela inicial".', pwaNeedsHttps: 'Para instalar, abra a Blux por um endereço https:// (ou localhost).', pwaNotFound: 'App não encontrado nesta Blux.', pwaInstalledMsg: 'App instalado. Abra-o pela tela inicial.' , languageNamePtBr: 'Português (Brasil)', languageNamePtPt: 'Português (Portugal)', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve terá jogos também aqui na Blux, e mais apps.', descriptionFallback: 'Descrição não informada.', appFallbackCategory: 'Aplicativo', brandAria: 'Blux início', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicativos ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'Calculando…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB'},
-      'pt-PT': { title: 'Blux — Loja de aplicações', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicações ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'As aplicações certas<br>para o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e divertir-se — tudo num só lugar.', popular: 'Aplicações populares', popularDescription: 'Uma seleção para começar a explorar.', categories: 'Categorias', all: 'Todas', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Ainda não há aplicações adicionadas.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra as suas próximas aplicações favoritas.', explore: 'Explorar aplicações', footer: 'Blux · A sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionada ✓', downloadLoadError: 'Não foi possível carregar a aplicação. Tente novamente.', downloadPreparing: 'A carregar a aplicação...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados da aplicação', fileLabel: 'Ficheiro index.html', nameLabel: 'Nome da aplicação', next: 'Seguinte', step2Title: 'Detalhes da aplicação', versionLabel: 'Versão', descriptionLabel: 'Descrição', yes: 'Sim', no: 'Não', iconLabel: 'Ícone da aplicação', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esta aplicação?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Transferir esta aplicação?', updateApp: 'Atualizar app', updateTitle: 'Atualize a sua aplicação', updateVersionLabel: 'Versão da aplicação', updateFileLabel: 'Ficheiro index.html', updateCancel: 'Cancelar', updateSuccess: 'Aplicação atualizada na Blux.', downloadButton: 'Baixar', installed: 'Instalada ✓', notInstalled: 'Não instalada', fileError: 'Selecione um ficheiro com o nome index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'Aplicação publicada na Blux.', publishPending: 'A publicar…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Ficheiro da aplicação transferido pelo navegador.',storageError: 'Não foi possível guardar esta aplicação neste navegador.', emptyCatalog: 'Ainda não há aplicações adicionadas.', pwaInstall: 'Instalar como aplicação', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Partilhar e depois em "Adicionar ao ecrã principal".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".', pwaNeedsHttps: 'Para instalar, abra a Blux através de um endereço https:// (ou localhost).', pwaNotFound: 'Aplicação não encontrada nesta Blux.', pwaInstalledMsg: 'Aplicação instalada. Abra-a a partir do ecrã principal.' , languageNamePtBr: 'Português do Brasil', languageNamePtPt: 'Português de Portugal', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve, também haverá jogos e mais aplicações na Blux.', descriptionFallback: 'Descrição não indicada.', appFallbackCategory: 'Aplicação', brandAria: 'Início da Blux', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicações ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'A calcular…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB'},
-      en: { title: 'Blux — App Store', menu: 'Menu', close: 'Close menu', languages: 'Languages', themes: 'Themes', light: 'Light', dark: 'Dark', search: 'Search apps or games...', featured: 'Featured', eyebrow: 'Discover something new', hero: 'The right apps for<br>your everyday life.', heroDescription: 'Explore amazing tools to work, learn, create, and have fun — all in one place.', popular: 'Popular apps', popularDescription: 'A selection to get you started.', categories: 'Categories', all: 'All', productivity: 'Productivity', design: 'Design', finance: 'Finance', entertainment: 'Entertainment', empty: 'No apps have been added yet.', bannerTitle: 'A simple and secure experience', bannerDescription: 'Discover your next favorite apps.', explore: 'Explore apps', footer: 'Blux · Your next discovery is one click away.', install: 'Install', added: 'Added ✓', downloadLoadError: 'Could not load the app. Please try again.', downloadPreparing: 'Loading app...', publishButton: 'Publish app', publishTitle: 'Publish app', closeDialog: 'Close', step1Title: 'App information', fileLabel: 'index.html file', nameLabel: 'App name', next: 'Next', step2Title: 'App details', versionLabel: 'Version', descriptionLabel: 'Description' /* MODIFICAÇÃO: rótulo em inglês. */, yes: 'Yes', no: 'No', iconLabel: 'App icon', chooseImage: 'Choose image', noImageSelected: 'No image selected', packageLabel: 'Package name', packagePlaceholder: 'com.example.app', categoryLabel: 'Category', confirmPublish: 'Do you want to publish this app?', cancelQuestion: 'Do you want to cancel?', back: '← Back', ok: 'OK', downloadQuestion: 'Download this app?', updateApp: 'Update app', updateTitle: 'Update your app', updateVersionLabel: 'App version', updateFileLabel: 'index.html file', updateCancel: 'Cancel', updateSuccess: 'App updated in Blux.', downloadButton: 'Download', installed: 'Installed ✓', notInstalled: 'Not installed', fileError: 'Choose a file named index.html.', detailsError: 'Complete every field, including category, and choose an icon.', publishSuccess: 'App published to Blux.', publishPending: 'Publishing…', publishFailure: 'Could not publish. Please try again.', downloadSuccess: 'App file downloaded by the browser.',storageError: 'This app could not be saved in this browser.', emptyCatalog: 'No apps have been added yet.', pwaInstall: 'Install as app', viewerBack: 'Back', pwaInstallNow: 'Install', pwaBack: 'Blux', pwaIos: 'On iPhone/iPad, tap Share and then "Add to Home Screen".', pwaUnsupported: 'If the Install button does not show up, open the browser menu and choose "Install app" or "Add to Home screen".', pwaNeedsHttps: 'To install, open Blux over an https:// address (or localhost).', pwaNotFound: 'App not found in this Blux.', pwaInstalledMsg: 'App installed. Open it from your home screen.' , languageNamePtBr: 'Brazilian Portuguese', languageNamePtPt: 'European Portuguese', languageNameEn: 'English', languageNameEs: 'Spanish', gamesHelpAria: 'What is new', gamesHelpDialog: 'What is new at Blux', gamesHelpText: 'Games and more apps are coming soon to Blux.', descriptionFallback: 'No description provided.', appFallbackCategory: 'App', brandAria: 'Blux home', openMenu: 'Open menu', drawerAria: 'Side menu', searchAria: 'Search apps or games', sizeLabel: 'Size', sizeLoading: 'Calculating…', sizeUnavailable: 'Unavailable', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB'}
+      'pt-BR': { title: 'Blux — Loja de aplicativos', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicativos ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'Os apps certos para<br>o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e se divertir — tudo em um só lugar.', popular: 'Aplicativos populares', popularDescription: 'Uma seleção para você começar a explorar.', cardInstructions: 'Clique sobre o card dos apps ou jogos para ver mais.', categories: 'Categorias', all: 'Todos', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Nenhum aplicativo cadastrado ainda.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra seus próximos aplicativos favoritos.', explore: 'Explorar apps', footer: 'Blux · Sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionado ✓', downloadLoadError: 'Não foi possível carregar o app. Tente novamente.', downloadPreparing: 'Carregando app...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados do aplicativo', fileLabel: 'Arquivo index.html', nameLabel: 'Nome do app', next: 'Próximo', step2Title: 'Detalhes do aplicativo', versionLabel: 'Versão', descriptionLabel: 'Descrição' /* MODIFICAÇÃO: rótulo em português do Brasil. */, yes: 'Sim', no: 'Não', iconLabel: 'Ícone do app', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esse app?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Baixar esse app?', updateApp: 'Atualizar app', updateTitle: 'Atualize seu app', updateVersionLabel: 'Versão do app', updateFileLabel: 'Arquivo index.html', updateCancel: 'Cancelar', updateSuccess: 'App atualizado na Blux.', downloadButton: 'Baixar', installed: 'Instalado ✓', notInstalled: 'Não instalado', fileError: 'Selecione um arquivo chamado index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'App publicado na Blux.', publishPending: 'Publicando…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Arquivo do app baixado pelo navegador.',storageError: 'Não foi possível salvar este app neste navegador.', emptyCatalog: 'Nenhum aplicativo cadastrado ainda.', pwaInstall: 'Instalar como app', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Compartilhar e depois em "Adicionar à Tela de Início".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar app" ou "Adicionar à tela inicial".', pwaNeedsHttps: 'Para instalar, abra a Blux por um endereço https:// (ou localhost).', pwaNotFound: 'App não encontrado nesta Blux.', pwaInstalledMsg: 'App instalado. Abra-o pela tela inicial.' , languageNamePtBr: 'Português (Brasil)', languageNamePtPt: 'Português (Portugal)', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve terá jogos também aqui na Blux, e mais apps.', descriptionFallback: 'Descrição não informada.', appFallbackCategory: 'Aplicativo', brandAria: 'Blux início', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicativos ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'Calculando…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' foi baixado.', downloadCompleteMessage: '⚠️ Confira o gerenciador de arquivos para localizar o APK. Depois de instalar o app ou jogo, lembre-se de apagar o arquivo APK. ⚠️'},
+      'pt-PT': { title: 'Blux — Loja de aplicações', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicações ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'As aplicações certas<br>para o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e divertir-se — tudo num só lugar.', popular: 'Aplicações populares', popularDescription: 'Uma seleção para começar a explorar.', cardInstructions: 'Clique no cartão das aplicações ou dos jogos para ver mais.', categories: 'Categorias', all: 'Todas', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Ainda não há aplicações adicionadas.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra as suas próximas aplicações favoritas.', explore: 'Explorar aplicações', footer: 'Blux · A sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionada ✓', downloadLoadError: 'Não foi possível carregar a aplicação. Tente novamente.', downloadPreparing: 'A carregar a aplicação...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados da aplicação', fileLabel: 'Ficheiro index.html', nameLabel: 'Nome da aplicação', next: 'Seguinte', step2Title: 'Detalhes da aplicação', versionLabel: 'Versão', descriptionLabel: 'Descrição', yes: 'Sim', no: 'Não', iconLabel: 'Ícone da aplicação', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esta aplicação?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Transferir esta aplicação?', updateApp: 'Atualizar app', updateTitle: 'Atualize a sua aplicação', updateVersionLabel: 'Versão da aplicação', updateFileLabel: 'Ficheiro index.html', updateCancel: 'Cancelar', updateSuccess: 'Aplicação atualizada na Blux.', downloadButton: 'Baixar', installed: 'Instalada ✓', notInstalled: 'Não instalada', fileError: 'Selecione um ficheiro com o nome index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'Aplicação publicada na Blux.', publishPending: 'A publicar…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Ficheiro da aplicação transferido pelo navegador.',storageError: 'Não foi possível guardar esta aplicação neste navegador.', emptyCatalog: 'Ainda não há aplicações adicionadas.', pwaInstall: 'Instalar como aplicação', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Partilhar e depois em "Adicionar ao ecrã principal".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".', pwaNeedsHttps: 'Para instalar, abra a Blux através de um endereço https:// (ou localhost).', pwaNotFound: 'Aplicação não encontrada nesta Blux.', pwaInstalledMsg: 'Aplicação instalada. Abra-a a partir do ecrã principal.' , languageNamePtBr: 'Português do Brasil', languageNamePtPt: 'Português de Portugal', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve, também haverá jogos e mais aplicações na Blux.', descriptionFallback: 'Descrição não indicada.', appFallbackCategory: 'Aplicação', brandAria: 'Início da Blux', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicações ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'A calcular…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' foi transferido.', downloadCompleteMessage: '⚠️ Verifique o gestor de ficheiros para localizar o APK. Depois de instalar a aplicação ou o jogo, lembre-se de apagar o ficheiro APK. ⚠️'},
+      en: { title: 'Blux — App Store', menu: 'Menu', close: 'Close menu', languages: 'Languages', themes: 'Themes', light: 'Light', dark: 'Dark', search: 'Search apps or games...', featured: 'Featured', eyebrow: 'Discover something new', hero: 'The right apps for<br>your everyday life.', heroDescription: 'Explore amazing tools to work, learn, create, and have fun — all in one place.', popular: 'Popular apps', popularDescription: 'A selection to get you started.', cardInstructions: 'Click an app or game card to see more.', categories: 'Categories', all: 'All', productivity: 'Productivity', design: 'Design', finance: 'Finance', entertainment: 'Entertainment', empty: 'No apps have been added yet.', bannerTitle: 'A simple and secure experience', bannerDescription: 'Discover your next favorite apps.', explore: 'Explore apps', footer: 'Blux · Your next discovery is one click away.', install: 'Install', added: 'Added ✓', downloadLoadError: 'Could not load the app. Please try again.', downloadPreparing: 'Loading app...', publishButton: 'Publish app', publishTitle: 'Publish app', closeDialog: 'Close', step1Title: 'App information', fileLabel: 'index.html file', nameLabel: 'App name', next: 'Next', step2Title: 'App details', versionLabel: 'Version', descriptionLabel: 'Description' /* MODIFICAÇÃO: rótulo em inglês. */, yes: 'Yes', no: 'No', iconLabel: 'App icon', chooseImage: 'Choose image', noImageSelected: 'No image selected', packageLabel: 'Package name', packagePlaceholder: 'com.example.app', categoryLabel: 'Category', confirmPublish: 'Do you want to publish this app?', cancelQuestion: 'Do you want to cancel?', back: '← Back', ok: 'OK', downloadQuestion: 'Download this app?', updateApp: 'Update app', updateTitle: 'Update your app', updateVersionLabel: 'App version', updateFileLabel: 'index.html file', updateCancel: 'Cancel', updateSuccess: 'App updated in Blux.', downloadButton: 'Download', installed: 'Installed ✓', notInstalled: 'Not installed', fileError: 'Choose a file named index.html.', detailsError: 'Complete every field, including category, and choose an icon.', publishSuccess: 'App published to Blux.', publishPending: 'Publishing…', publishFailure: 'Could not publish. Please try again.', downloadSuccess: 'App file downloaded by the browser.',storageError: 'This app could not be saved in this browser.', emptyCatalog: 'No apps have been added yet.', pwaInstall: 'Install as app', viewerBack: 'Back', pwaInstallNow: 'Install', pwaBack: 'Blux', pwaIos: 'On iPhone/iPad, tap Share and then "Add to Home Screen".', pwaUnsupported: 'If the Install button does not show up, open the browser menu and choose "Install app" or "Add to Home screen".', pwaNeedsHttps: 'To install, open Blux over an https:// address (or localhost).', pwaNotFound: 'App not found in this Blux.', pwaInstalledMsg: 'App installed. Open it from your home screen.' , languageNamePtBr: 'Brazilian Portuguese', languageNamePtPt: 'European Portuguese', languageNameEn: 'English', languageNameEs: 'Spanish', gamesHelpAria: 'What is new', gamesHelpDialog: 'What is new at Blux', gamesHelpText: 'Games and more apps are coming soon to Blux.', descriptionFallback: 'No description provided.', appFallbackCategory: 'App', brandAria: 'Blux home', openMenu: 'Open menu', drawerAria: 'Side menu', searchAria: 'Search apps or games', sizeLabel: 'Size', sizeLoading: 'Calculating…', sizeUnavailable: 'Unavailable', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' was downloaded.', downloadCompleteMessage: '⚠️ Check your file manager to find the APK. After installing the app or game, remember to delete the APK file. ⚠️'},
     };
     // MODIFICAÇÃO: traducciones completas para Español.
     translations.es = {
@@ -3847,6 +3905,7 @@
       heroDescription: "Explora herramientas increíbles para trabajar, aprender, crear y divertirte, todo en un mismo lugar.",
       popular: "Aplicaciones populares",
       popularDescription: "Una selección para empezar a explorar.",
+      cardInstructions: "Haz clic en la tarjeta de una app o un juego para ver más.",
       categories: "Categorías",
       all: "Todas",
       productivity: "Productividad",
@@ -3880,7 +3939,6 @@
       packageLabel: "Nombre del paquete",
       packagePlaceholder: "com.ejemplo.app",
       categoryLabel: "Categoría",
-      confirmPublish: "¿Quieres publicar esta app?",
       cancelQuestion: "¿Quieres cancelar?",
       back: "← Volver",
       ok: "Aceptar",
@@ -3931,6 +3989,8 @@
       sizeKB: "KB",
       sizeMB: "MB",
       sizeGB: "GB",
+      downloadCompleteSuffix: " se descargó.",
+      downloadCompleteMessage: "⚠️ Busca el APK en el administrador de archivos. Después de instalar la app o el juego, recuerda borrar el archivo APK. ⚠️",
     };
     // ===== MODIFICAÇÃO: traduções das descrições dos apps em destaque e apoio à tradução dinâmica. =====
     const FEATURED_APP_DESCRIPTIONS = {
@@ -4089,6 +4149,8 @@
       document.getElementById('heroDescription').textContent = t.heroDescription;
       document.getElementById('popular-title').textContent = t.popular;
       document.getElementById('popularDescription').textContent = t.popularDescription;
+      // ===== MODIFICAÇÃO: a instrução dos cards acompanha o idioma selecionado. =====
+      document.getElementById('cardInstructions').textContent = t.cardInstructions;
       document.getElementById('categories').setAttribute('aria-label', t.categories);
       // MODIFICAÇÃO: botão e título da janela de categorias acompanham o idioma selecionado.
       document.getElementById('categoryOpenLabel').textContent = t.categories;
@@ -4102,9 +4164,9 @@
       document.getElementById('bannerDescription').textContent = t.bannerDescription;
       document.getElementById('exploreLink').textContent = t.explore;
       document.getElementById('footerText').textContent = t.footer;
-      const localizedElements = { dialogTitle: 'publishTitle', step1Title: 'step1Title', fileLabel: 'fileLabel', appNameLabel: 'nameLabel', step1Next: 'next', step2Title: 'step2Title', versionLabel: 'versionLabel', iconLabel: 'iconLabel', iconFileButton: 'chooseImage', packageLabel: 'packageLabel', categoryLabel: 'categoryLabel', step2Next: 'next', confirmPublishText: 'confirmPublish', publishNo: 'no', publishYes: 'yes', cancelBack: 'back', cancelQuestion: 'cancelQuestion', cancelOk: 'ok', downloadQuestion: 'downloadQuestion', downloadNo: 'no', downloadYes: 'yes', updateTitle: 'updateTitle', updateVersionLabel: 'updateVersionLabel', updateFileLabel: 'updateFileLabel', updateCancel: 'updateCancel', updateSubmit: 'updateApp', appDetailsVersionLabel: 'versionLabel', appDetailsPackageLabel: 'packageLabel', appDetailsSizeLabel: 'sizeLabel', appDetailsCategoryLabel: 'categoryLabel', appDetailsDescriptionLabel: 'descriptionLabel', appDetailsUpdateButton: 'updateApp', appDetailsDownloadButton: 'downloadButton' };
+      // ===== MODIFICAÇÃO: localizada apenas a interface ainda existente, sem referências ao antigo formulário de publicação. =====
+      const localizedElements = { downloadQuestion: 'downloadQuestion', downloadNo: 'no', downloadYes: 'yes', updateTitle: 'updateTitle', updateVersionLabel: 'updateVersionLabel', updateFileLabel: 'updateFileLabel', updateCancel: 'updateCancel', updateSubmit: 'updateApp', appDetailsVersionLabel: 'versionLabel', appDetailsPackageLabel: 'packageLabel', appDetailsSizeLabel: 'sizeLabel', appDetailsCategoryLabel: 'categoryLabel', appDetailsDescriptionLabel: 'descriptionLabel', appDetailsUpdateButton: 'updateApp', appDetailsDownloadButton: 'downloadButton' };
       Object.entries(localizedElements).forEach(([id, key]) => { const element = document.getElementById(id); if (element) element.textContent = t[key]; });
-      document.getElementById('publishClose').setAttribute('aria-label', t.closeDialog);
       document.getElementById('updateClose').setAttribute('aria-label', t.closeDialog);
       document.getElementById('appDetailsClose').setAttribute('aria-label', t.closeDialog);
       if (selectedCustomAppId) {
@@ -4112,8 +4174,6 @@
         if (selectedApp) { document.getElementById('appDetailsDescription').textContent = getLocalizedAppDescription(selectedApp); document.getElementById('appDetailsCategory').textContent = getLocalizedAppCategory(selectedApp); updateAppSizeDisplay(selectedApp.id); }
       }
       updateAuthUi();
-      document.getElementById('packageInput').placeholder = t.packagePlaceholder;
-      document.getElementById('iconFileName').textContent = iconInput.files[0]?.name || t.noImageSelected;
       document.querySelectorAll('.language-option[data-language]').forEach(option => option.classList.toggle('selected', option.dataset.language === currentLanguage));
       document.querySelectorAll('.chip').forEach(chip => { chip.classList.toggle('active', chip.dataset.category === selectedCategory); const key = CATEGORY_TRANSLATION_KEYS[chip.dataset.category]; if (key) chip.textContent = t[key]; else chip.textContent = getLocalizedCategoryName(chip.dataset.category); });
       render();
@@ -4372,11 +4432,6 @@
         return 0;
       });
     }
-    async function publishAppLocally(app) {
-      const localApp = { ...app, htmlUrl: null, htmlStoragePath: null, iconStoragePath: null, downloaded: false, fileHandle: null };
-      await BlueStoreAPI.catalog.save(localApp);
-      return localApp;
-    }
     async function updateAppLocally(app, version, htmlContent) {
       if (!app) throw new Error('Aplicativo não encontrado');
       return { ...app, version, htmlContent, htmlUrl: null, htmlStoragePath: null, downloaded: false, fileHandle: null };
@@ -4422,6 +4477,8 @@
       });
       const otherApps = savedApps.filter(app => !featuredIds.has(app.id) && !featuredNames.has(normalizeName(app.name)));
       customApps = sortFeaturedApps([...bundledFeatured, ...otherApps]);
+      // ===== MODIFICAÇÃO: anuncia destaques adicionados ao catálogo após a sincronização, uma única vez por ID. =====
+      announceNewFeaturedCatalogApps();
       if (storageFailed) showToast(translations[currentLanguage].storageError);
       try { await verifyCustomAppFiles(); } catch (ignored) {}
       render();
@@ -4432,15 +4489,6 @@
       toast.textContent = message; toast.hidden = false;
       clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 3000);
     }
-    const publishModal = document.getElementById('publishModal');
-    const publishWizard = document.getElementById('publishWizard');
-    const cancelConfirmView = document.getElementById('cancelConfirmView');
-    const htmlFileInput = document.getElementById('htmlFile');
-    const appNameInput = document.getElementById('appNameInput');
-    const versionInput = document.getElementById('versionInput');
-    const iconInput = document.getElementById('iconInput');
-    const packageInput = document.getElementById('packageInput');
-    const categoryInput = document.getElementById('categoryInput');
     const appDetailsModal = document.getElementById('appDetailsModal');
     const appDetailsCloseButton = document.getElementById('appDetailsClose');
     const appDetailsDownloadButton = document.getElementById('appDetailsDownloadButton');
@@ -4451,138 +4499,32 @@
     const updateVersionInput = document.getElementById('updateVersionInput');
     const updateFileInput = document.getElementById('updateFileInput');
     const downloadYesButton = document.getElementById('downloadYes');
+    // ===== MODIFICAÇÃO: boas-vindas aparece 1,5 s após cada carregamento e só fecha pelo botão X. =====
+    const holidayWelcomeModal = document.getElementById('holidayWelcomeModal');
+    const holidayWelcomeClose = document.getElementById('holidayWelcomeClose');
+    function closeHolidayWelcome() {
+      if (holidayWelcomeModal.hidden) return;
+      holidayWelcomeModal.hidden = true;
+      syncBackgroundInert();
+    }
+    holidayWelcomeClose.addEventListener('click', closeHolidayWelcome);
+    window.setTimeout(() => {
+      holidayWelcomeModal.hidden = false;
+      syncBackgroundInert();
+      holidayWelcomeClose.focus();
+    }, 1500);
+    // ===== FIM DA MODIFICAÇÃO: abertura automática e fechamento pelo X. =====
     const downloadError = document.getElementById('downloadError');
     function syncBackgroundInert() {
       const drawerOpen = document.getElementById('sideDrawer').classList.contains('open');
-      const modalOpen = !publishModal.hidden || !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden || !document.getElementById("updateNoticeModal").hidden || !document.getElementById("newItemNoticeModal").hidden || !document.getElementById('downloadCompleteModal').hidden;
+      const modalOpen = !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden || !document.getElementById("updateNoticeModal").hidden || !document.getElementById("newItemNoticeModal").hidden || !document.getElementById('downloadCompleteModal').hidden || !document.getElementById('holidayWelcomeModal').hidden;
       const blockBackground = drawerOpen || modalOpen;
       [document.querySelector('.topbar'), document.getElementById('inicio'), document.querySelector('footer')].forEach(element => { element.inert = blockBackground; });
       document.body.style.overflow = blockBackground ? 'hidden' : '';
       document.getElementById('sideDrawer').inert = modalOpen || !drawerOpen;
       document.getElementById('drawerBackdrop').inert = modalOpen;
     }
-    function animatePublishView(view, direction) {
-      view.classList.remove('publish-slide-forward', 'publish-slide-backward');
-      if (!direction) return;
-      void view.offsetWidth;
-      view.classList.add(direction === 'backward' ? 'publish-slide-backward' : 'publish-slide-forward');
-    }
-    function showPublishStep(number, direction = null) {
-      publishWizard.hidden = false; cancelConfirmView.hidden = true;
-      [1, 2, 3].forEach(step => { document.getElementById(`publishStep${step}`).hidden = step !== number; });
-      animatePublishView(document.getElementById(`publishStep${number}`), direction);
-    }
-    function resetPublishFlow() {
-      pendingPublication = {};
-      htmlFileInput.value = ''; appNameInput.value = ''; versionInput.value = ''; iconInput.value = ''; packageInput.value = ''; categoryInput.value = '';
-      document.getElementById('iconFileName').textContent = translations[currentLanguage].noImageSelected;
-      document.getElementById('fileError').textContent = ''; document.getElementById('detailsError').textContent = ''; document.getElementById('publishError').textContent = ''; document.getElementById('publishError').hidden = true;
-      document.getElementById('step1Next').hidden = true; document.getElementById('step2Next').hidden = true;
-      showPublishStep(1);
-    }
-    function openPublishFlow() {
-      resetPublishFlow();
-      const dialog = publishModal.querySelector('.dialog');
-      publishModal.classList.remove('is-opening');
-      const clearOpening = event => {
-        if (event.target === dialog && event.animationName === 'publishDialogFade') {
-          publishModal.classList.remove('is-opening');
-          dialog.removeEventListener('animationend', clearOpening);
-        }
-      };
-      dialog.addEventListener('animationend', clearOpening);
-      publishModal.classList.add('is-opening'); publishModal.hidden = false;
-      syncBackgroundInert(); htmlFileInput.focus();
-    }
-    function closePublishFlow() { publishModal.hidden = true; publishModal.classList.remove('is-opening'); resetPublishFlow(); syncBackgroundInert(); document.getElementById('exploreLink').focus(); }
-    function updateStep1Validity() {
-      document.getElementById('step1Next').hidden = !(pendingPublication.htmlSelected && appNameInput.value.trim());
-    }
-    function updateStep2Validity() {
-      document.getElementById('step2Next').hidden = !(versionInput.value.trim() && pendingPublication.iconData && packageInput.value.trim() && categoryInput.value.trim());
-    }
-    document.getElementById('publishClose').addEventListener('click', closePublishFlow);
-    // O modal de publicação só fecha pelos controles explícitos.
-    htmlFileInput.addEventListener('change', async () => {
-      const file = htmlFileInput.files[0];
-      pendingPublication.htmlSelected = false; pendingPublication.htmlContent = '';
-      document.getElementById('fileError').textContent = '';
-      if (!file) { updateStep1Validity(); return; }
-      if (file.name.toLowerCase() !== 'index.html') {
-        document.getElementById('fileError').textContent = translations[currentLanguage].fileError;
-        updateStep1Validity(); return;
-      }
-      try { pendingPublication.htmlContent = await file.text(); pendingPublication.htmlSelected = true; }
-      catch (error) { document.getElementById('fileError').textContent = translations[currentLanguage].fileError; }
-      updateStep1Validity();
-    });
-    appNameInput.addEventListener('input', updateStep1Validity);
-    document.getElementById('step1Next').addEventListener('click', () => {
-      if (!pendingPublication.htmlSelected || !appNameInput.value.trim()) return;
-      pendingPublication.name = appNameInput.value.trim(); showPublishStep(2, 'forward');
-    });
-    function validateStep2() {
-      document.getElementById('detailsError').textContent = '';
-      updateStep2Validity();
-    }
-    versionInput.addEventListener('input', validateStep2);
-    packageInput.addEventListener('input', validateStep2);
-    categoryInput.addEventListener('input', validateStep2);
-    iconInput.addEventListener('change', () => {
-      pendingPublication.iconData = '';
-      const file = iconInput.files[0];
-      document.getElementById('iconFileName').textContent = file?.name || translations[currentLanguage].noImageSelected;
-      if (!file) { validateStep2(); return; }
-      if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) {
-        validateStep2(); document.getElementById('detailsError').textContent = translations[currentLanguage].detailsError; return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => { pendingPublication.iconData = String(reader.result); validateStep2(); };
-      reader.onerror = () => { validateStep2(); document.getElementById('detailsError').textContent = translations[currentLanguage].detailsError; };
-      reader.readAsDataURL(file);
-    });
-    document.getElementById('step2Next').addEventListener('click', () => {
-      if (!versionInput.value.trim() || !pendingPublication.iconData || !packageInput.value.trim() || !categoryInput.value.trim()) return;
-      pendingPublication.version = versionInput.value.trim();
-      pendingPublication.packageName = packageInput.value.trim();
-      pendingPublication.category = categoryInput.value.trim();
-      const t = translations[currentLanguage];
-      document.getElementById('publishSummary').textContent = `${pendingPublication.name}\n${t.versionLabel}: ${pendingPublication.version}\n${t.packageLabel}: ${pendingPublication.packageName}\n${t.categoryLabel}: ${pendingPublication.category}`;
-      showPublishStep(3, 'forward');
-    });
-    document.getElementById('publishNo').addEventListener('click', () => {
-      publishWizard.hidden = true; cancelConfirmView.hidden = false;
-      animatePublishView(cancelConfirmView, 'forward');
-    });
-    document.getElementById('cancelBack').addEventListener('click', () => showPublishStep(3, 'backward'));
-    document.getElementById('cancelOk').addEventListener('click', closePublishFlow);
-    function publicationErrorMessage(error) {
-      return translations[currentLanguage].storageError;
-    }
-    const publishYesButton = document.getElementById('publishYes');
-    const publishNoButton = document.getElementById('publishNo');
-    const publishCloseButton = document.getElementById('publishClose');
-    publishYesButton.addEventListener('click', async () => {
-      if (publishRequestPending) return;
-      const publishError = document.getElementById('publishError');
-      publishError.textContent = ''; publishError.hidden = true;
-      publishRequestPending = true; publishYesButton.disabled = true; publishYesButton.setAttribute('aria-busy', 'true');
-      publishYesButton.textContent = translations[currentLanguage].publishPending;
-      publishNoButton.disabled = true; publishCloseButton.disabled = true;
-      try {
-        const app = { id: `app-${Date.now()}-${Math.random().toString(16).slice(2)}`, name: pendingPublication.name, version: pendingPublication.version, packageName: pendingPublication.packageName, category: pendingPublication.category, iconData: pendingPublication.iconData, htmlContent: pendingPublication.htmlContent, downloaded: false };
-        const localApp = await BlueStoreAPI.catalog.publishLocal(app);
-        customApps.push(localApp);
-        render(); closePublishFlow(); showToast(translations[currentLanguage].publishSuccess);
-        // MODIFICAÇÃO: anuncia a publicação bem-sucedida do novo app ou jogo.
-        showNewItemNotice(localApp);
-      } catch (error) {
-        publishError.textContent = publicationErrorMessage(error); publishError.hidden = false;
-      } finally {
-        publishRequestPending = false; publishYesButton.disabled = false; publishYesButton.removeAttribute('aria-busy');
-        publishYesButton.textContent = translations[currentLanguage].yes; publishNoButton.disabled = false; publishCloseButton.disabled = false;
-      }
-    });
+    // ===== MODIFICAÇÃO: handlers e validações do antigo fluxo Publicar app removidos. =====
     function openDownloadConfirmation(appId) {
       selectedDownloadAppId = appId;
       const app = customApps.find(item => item.id === appId);
@@ -4684,7 +4626,6 @@
         list: readPublishedApps,
         save: savePublishedApp,
         syncFeatured: syncFeaturedLocalApps,
-        publishLocal: publishAppLocally,
         updateLocal: updateAppLocally
       }),
       downloads: Object.freeze({ file: downloadAppFile, save: saveAppDownload })
@@ -4746,7 +4687,9 @@
     // ===== MODIFICAÇÃO: aviso centralizado após iniciar o download de qualquer app ou jogo. =====
     function showDownloadCompleteNotice(app) {
       if (!app) return;
-      document.getElementById('downloadCompleteTitle').textContent = `${app.name} foi baixado.`;
+      const t = translations[currentLanguage];
+      document.getElementById('downloadCompleteTitle').textContent = `${app.name}${t.downloadCompleteSuffix}`;
+      document.getElementById('downloadCompleteMessage').textContent = t.downloadCompleteMessage;
       const modal = document.getElementById('downloadCompleteModal');
       modal.hidden = false;
       syncBackgroundInert();
@@ -4761,7 +4704,7 @@
     }
     document.getElementById('downloadCompleteClose').addEventListener('click', closeDownloadCompleteNotice);
     // MODIFICAÇÃO: a janela de download não fecha ao clicar fora; fecha apenas pelo botão × ou pela tecla Esc.
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!document.getElementById('downloadCompleteModal').hidden) { closeDownloadCompleteNotice(); return; } if (!document.getElementById('updateNoticeModal').hidden || !document.getElementById('newItemNoticeModal').hidden) return; if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); else if (!publishModal.hidden && !publishRequestPending) closePublishFlow(); setDrawer(false); } });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (!document.getElementById('downloadCompleteModal').hidden) { closeDownloadCompleteNotice(); return; } if (!document.getElementById('updateNoticeModal').hidden || !document.getElementById('newItemNoticeModal').hidden) return; if (!gamesHelpPopover.hidden) { setGamesHelpOpen(false, true); return; } if (!categoriesModal.hidden) { setCategoriesModalOpen(false, true); return; } if (!appDetailsModal.hidden) closeAppDetails(); else if (!downloadModal.hidden) closeDownloadConfirmation(); else if (!updateModal.hidden) closeUpdateFlow(); setDrawer(false); } });
     const languageToggle = document.getElementById('languageToggle');
     const languageOptions = document.getElementById('languageOptions');
     languageToggle.setAttribute('aria-expanded', String(languageExpanded));
