@@ -240,6 +240,10 @@
     .custom-published-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .custom-published-card.is-selected { border: 2px solid #fff; outline: 2px solid #1769e0; outline-offset: 1px; box-shadow: 0 0 0 4px #1769e022, var(--shadow); }
     .custom-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+    /* ===== MODIFICAÇÃO: no APK, impede seleção/cópia da página e libera somente nomes de apps/jogos. ===== */
+    html.blux-apk-copy-guard, html.blux-apk-copy-guard body, html.blux-apk-copy-guard body * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }
+    html.blux-apk-copy-guard input, html.blux-apk-copy-guard textarea, html.blux-apk-copy-guard [contenteditable="true"] { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+    html.blux-apk-copy-guard .app-name h3, html.blux-apk-copy-guard .app-name h3 *, html.blux-apk-copy-guard #appDetailsTitle, html.blux-apk-copy-guard #pwaTitle, html.blux-apk-copy-guard #appViewerTitle { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
     /* ===== MODIFICAÇÃO: alinha o botão Baixar do Goal Rush à base do card, como nos demais destaques. ===== */
     .goal-rush-card { display: flex; flex-direction: column; }
     .goal-rush-card .custom-card-actions { margin-top: auto; }
@@ -458,6 +462,50 @@
   <footer id="footerText">Blux · Sua próxima descoberta está a um clique.</footer>
   <script>
     const apps = [];
+    // ===== MODIFICAÇÃO: bloqueio de cópia restrito à versão APK/WebView Android; nomes dos apps e jogos permanecem copiáveis. =====
+    (() => {
+      const userAgent = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(userAgent);
+      const isAndroidWebView = isAndroid && (/(;\s*wv\)|\bwv\b)/i.test(userAgent) || (/Version\/[\d.]+/.test(userAgent) && /Chrome\//.test(userAgent)));
+      const hasApkBridge = Boolean(window.AndroidApp || window.AndroidAPI || window.FreeApp || window.Android || window.__APK__ === true || document.documentElement.dataset.platform === 'apk' || document.documentElement.dataset.webview === '1');
+      if (!isAndroidWebView && !(isAndroid && hasApkBridge)) return;
+      document.documentElement.classList.add('blux-apk-copy-guard');
+      const allowedNameSelector = '.app-name h3, #appDetailsTitle, #pwaTitle, #appViewerTitle';
+      const editableSelector = 'input, textarea, [contenteditable="true"]';
+      const closestAllowedName = node => {
+        const element = node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement);
+        return element && element.closest ? element.closest(allowedNameSelector) : null;
+      };
+      const isEditable = node => {
+        const element = node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement);
+        return Boolean(element && element.closest && element.closest(editableSelector));
+      };
+      const selectionIsOnlyAnAppName = () => {
+        const selection = window.getSelection();
+        if (!selection || selection.isCollapsed || !selection.rangeCount) return false;
+        const range = selection.getRangeAt(0);
+        const allowedName = closestAllowedName(selection.anchorNode);
+        return Boolean(allowedName && allowedName === closestAllowedName(selection.focusNode) && allowedName === closestAllowedName(range.commonAncestorContainer));
+      };
+      document.addEventListener('selectstart', event => {
+        if (!isEditable(event.target) && !closestAllowedName(event.target)) event.preventDefault();
+      }, true);
+      document.addEventListener('copy', event => {
+        const activeElement = document.activeElement;
+        const editableHasSelection = isEditable(activeElement) && (activeElement.selectionStart == null || activeElement.selectionStart !== activeElement.selectionEnd);
+        if (!selectionIsOnlyAnAppName() && !editableHasSelection) event.preventDefault();
+      }, true);
+      document.addEventListener('cut', event => event.preventDefault(), true);
+      document.addEventListener('dragstart', event => event.preventDefault(), true);
+      document.addEventListener('contextmenu', event => {
+        if (!isEditable(event.target) && !closestAllowedName(event.target)) event.preventDefault();
+      }, true);
+      document.addEventListener('keydown', event => {
+        if (!(event.ctrlKey || event.metaKey)) return;
+        const key = event.key.toLowerCase();
+        if ((key === 'c' && !selectionIsOnlyAnAppName() && !isEditable(document.activeElement)) || key === 'x') event.preventDefault();
+      }, true);
+    })();
     // ===== MODIFICAÇÃO: imagens compartilhadas centralizadas para evitar duplicação e facilitar a edição. =====
     // ===== MODIFICAÇÃO: ícone da marca Blux substituído pelo SVG fornecido; utilizado no cabeçalho, destaque e ícones PWA da marca. =====
     const BLUX_BRAND_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 130 130">
