@@ -1,13 +1,38 @@
 {
   "blux": {
-    "version": "2.6.4",
-    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.6.4/Blux-v2.6.4.apk"
+    "version": "2.6.5",
+    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.6.5/Blux-v2.6.5.apk"
   },
   "apps": [
-    { "name": "Minha Lista", "repo": "ai-apps-spec/App-de-lista-de-compras", "version": "3.9.5" },
-    { "name": "Dicionário de códigos", "repo": "ai-apps-spec/Dicion-rio-de-c-digo-HTML-CSS-e-JAVASCRIPT-", "version": "2.5.0" },
-    { "name": "BlockWay", "repo": "ai-apps-spec/BlockWay", "version": "1.1.9" },
-    { "name": "Goal Rush", "repo": "ai-apps-spec/Goal-Rush---futebol-2D", "version": "4.0.0" },
-    { "name": "Planejar estudos", "repo": "ai-apps-spec/Planejar-estudos-App", "version": "1.0.0" }
+    {
+      "name": "Minha Lista",
+      "repo": "ai-apps-spec/App-de-lista-de-compras",
+      "version": "3.9.5"
+    },
+    {
+      "name": "Dicionário de códigos",
+      "repo": "ai-apps-spec/Dicion-rio-de-c-digo-HTML-CSS-e-JAVASCRIPT-",
+      "version": "2.5.0"
+    },
+    {
+      "name": "BlockWay",
+      "repo": "ai-apps-spec/BlockWay",
+      "version": "1.1.9"
+    },
+    {
+      "name": "Goal Rush",
+      "repo": "ai-apps-spec/Goal-Rush---futebol-2D",
+      "version": "4.0.0"
+    },
+    {
+      "name": "Planejar estudos",
+      "repo": "ai-apps-spec/Planejar-estudos-App",
+      "version": "1.0.0"
+    },
+    {
+      "name": "Pryx - plataforma de mini jogos",
+      "repo": "ai-apps-spec/Pryx---plataforma-de-mini-jogos-",
+      "version": "1.1.7"
+    }
   ]
 }
