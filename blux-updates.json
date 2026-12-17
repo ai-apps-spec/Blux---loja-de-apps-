@@ -1,7 +1,7 @@
 {
   "blux": {
-    "version": "2.6.3",
-    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.6.3/Blux-v2.6.3.apk"
+    "version": "2.6.4",
+    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.6.4/Blux-v2.6.4.apk"
   },
   "apps": [
     { "name": "Minha Lista", "repo": "ai-apps-spec/App-de-lista-de-compras", "version": "3.9.5" },
