@@ -4295,14 +4295,20 @@
       const modal = document.getElementById('downloadCompleteModal');
       modal.hidden = false;
       syncBackgroundInert();
-      const response = await fetch(apkUrlForBluxApp(app.id), { credentials: 'omit' });
-      if (!response.ok) throw new Error('APK download failed');
-      const bytes = new Uint8Array(await response.arrayBuffer());
       const { bridge, methodName } = nativeInstall;
       let result;
-      if (methodName.includes('Base64')) result = bridge[methodName](bytesToBluxBase64(bytes), app.name);
-      else if (methodName.includes('Bytes')) result = bridge[methodName](bytes, app.name);
-      else result = bridge[methodName](apkUrlForBluxApp(app.id), app.name);
+      // ===== MODIFICAÇÃO: ponte por URL (APK próprio da Blux) é chamada na hora, sem baixar o APK no JavaScript;
+      // o app baixa internamente e abre o instalador nativo assim que o download termina, sem notificação. =====
+      if (methodName.includes('Base64') || methodName.includes('Bytes')) {
+        const response = await fetch(apkUrlForBluxApp(app.id), { credentials: 'omit' });
+        if (!response.ok) throw new Error('APK download failed');
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        result = methodName.includes('Base64')
+          ? bridge[methodName](bytesToBluxBase64(bytes), app.name)
+          : bridge[methodName](bytes, app.name);
+      } else {
+        result = bridge[methodName](apkUrlForBluxApp(app.id), app.name);
+      }
       if (result && typeof result.then === 'function') await result;
       document.getElementById('downloadCompleteTitle').textContent = `${app.name}${t.downloadCompleteSuffix}`;
       document.getElementById('downloadCompleteMessage').textContent = t.directInstallReadyMessage;
@@ -4311,6 +4317,16 @@
       document.getElementById('downloadCompleteClose').focus();
       return true;
     }
+    // ===== MODIFICAÇÃO: retorno do APK próprio da Blux sobre a instalação direta. =====
+    window.BluxInstallFailed = function (message) {
+      document.getElementById('downloadCompleteModal').hidden = true;
+      syncBackgroundInert();
+      if (message) showToast(message);
+    };
+    window.BluxInstallOpened = function () {
+      const t = translations[currentLanguage];
+      document.getElementById('downloadCompleteMessage').textContent = t.directInstallReadyMessage;
+    };
     function apkUrlForBluxApp(appId) {
       if (appId === FEATURED_PLANEJAR_ESTUDOS_APP_ID) return FEATURED_PLANEJAR_ESTUDOS_APK_URL;
       if (appId === FEATURED_GOAL_RUSH_APP_ID) return FEATURED_GOAL_RUSH_APK_URL;
