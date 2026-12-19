@@ -118,6 +118,19 @@
     body.dark-theme .report-failure-dialog { border-color: var(--blue); background: var(--white); }
     body.dark-theme .report-failure-title { color: var(--ink); }
     body.dark-theme .report-failure-close { background: #203d63; color: #b8d5ff; }
+    /* MODIFICAÇÃO: janela de confirmação de saída (botão voltar do Android). */
+    /* Fundo da janela na mesma cor do tema da Blux (claro ou escuro). */
+    .exit-confirm-dialog { width: min(420px, 100%); padding: 24px; border: 2px solid var(--blue); border-radius: 22px; background: var(--white); color: var(--ink); }
+    .exit-confirm-title { margin: 0; color: var(--ink); font-size: 20px; font-weight: 800; line-height: 1.3; text-align: left; }
+    .exit-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+    .exit-confirm-button { border: 1px solid var(--line); border-radius: 12px; padding: 10px 22px; background: var(--white); color: #53657d; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: .18s; }
+    .exit-confirm-button:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+    .exit-confirm-button.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .exit-confirm-button.primary:hover { background: var(--blue-dark); color: #fff; }
+    body.dark-theme .exit-confirm-dialog { border-color: var(--blue); background: var(--white); }
+    body.dark-theme .exit-confirm-title { color: var(--ink); }
+    body.dark-theme .exit-confirm-button { background: var(--white); color: #c4d1e2; }
+    body.dark-theme .exit-confirm-button.primary { background: var(--blue); color: #fff; }
     .category-open-button { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); color: #53657d; background: white; border-radius: 12px; padding: 10px 15px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: .18s; }
     .category-open-button:hover, .category-open-button[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
     .category-open-chevron { font-size: 11px; line-height: 1; transition: transform .18s; }
@@ -459,6 +472,17 @@
     </section>
   </div>
   <!-- ===== FIM DA MODIFICAÇÃO: janela de reportar falha. ===== -->
+  <!-- ===== MODIFICAÇÃO: confirmação de saída ao usar o botão voltar do Android; fecha ao clicar fora. ===== -->
+  <div class="modal-backdrop" id="exitConfirmModal" hidden>
+    <section class="dialog exit-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="exitConfirmTitle">
+      <h2 class="exit-confirm-title" id="exitConfirmTitle">Deseja sair da Blux?</h2>
+      <div class="exit-confirm-actions">
+        <button class="exit-confirm-button" id="exitConfirmNo" type="button">Não</button>
+        <button class="exit-confirm-button primary" id="exitConfirmYes" type="button">Sim</button>
+      </div>
+    </section>
+  </div>
+  <!-- ===== FIM DA MODIFICAÇÃO: confirmação de saída. ===== -->
   <div class="modal-backdrop" id="downloadCompleteModal" hidden>
     <section class="dialog download-complete-dialog" role="dialog" aria-modal="true" aria-labelledby="downloadCompleteTitle" aria-describedby="downloadCompleteMessage">
       <div class="download-complete-header"><h2 class="download-complete-title" id="downloadCompleteTitle"></h2><button class="update-notice-close" id="downloadCompleteClose" type="button" aria-label="Fechar">×</button></div>
@@ -672,7 +696,7 @@
     }
     // ===== MODIFICAÇÃO: link direto do APK oficial de Minha Lista =====
     // ===== MODIFICAÇÃO: Minha Lista v4.0.0 (APK próprio, pacote com.minhalista.app). =====
-    const FEATURED_MINHA_LISTA_APK_URL = 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/download/v4.0.0/Minha-Lista-v4.0.0.apk';
+    const FEATURED_MINHA_LISTA_APK_URL = 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/download/v4.0.1/Minha-Lista-v4.0.1.apk';
     // MODIFICAÇÃO: link direto do APK do Dicionário de códigos.
     const FEATURED_DICTIONARY_APK_URL = 'https://github.com/ai-apps-spec/Dicion-rio-de-c-digo-HTML-CSS-e-JAVASCRIPT-/releases/download/Dicion%C3%A1rio-de-c%C3%B3digos/dicionario_de_codigo__v2.5.0.apk';
     // ===== MODIFICAÇÃO: textos e histórico local dos links usados pelos botões Baixar. =====
@@ -799,7 +823,7 @@
     const FEATURED_LOCAL_APP_ID = 'bluestore-featured-minha-lista-v1';
     const FEATURED_LOCAL_APP = {
       // MODIFICAÇÃO: Minha Lista v4.0.0 — versão e pacote do APK próprio.
-      id: FEATURED_LOCAL_APP_ID, name: 'Minha Lista', description: 'Monte sua lista de compras, organize quantidades e marque o que já foi para o carrinho.', version: '4.0.0', packageName: 'com.minhalista.app', category: 'Compras',
+      id: FEATURED_LOCAL_APP_ID, name: 'Minha Lista', description: 'Monte sua lista de compras, organize quantidades e marque o que já foi para o carrinho.', version: '4.0.1', packageName: 'com.minhalista.app', category: 'Compras',
       iconData: (
         // MODIFICAÇÃO: ícone do Minha Lista enviado pelo Void.
         'data:image/jpeg;base64,' +
@@ -5492,14 +5516,14 @@
     const FEATURED_BLOCKWAY_APP_ID = 'blux-featured-blockway-v1';
     const FEATURED_BLOCKWAY_APK_URL = 'https://github.com/ai-apps-spec/BlockWay/releases/download/BlockWay/blockway_game_v1.1.9.apk';
     const FEATURED_BLOCKWAY_APP = {
-      id: FEATURED_BLOCKWAY_APP_ID, name: 'BlockWay', description: 'Jogo de blocos em fase inicial.', version: '1.1.9', packageName: 'com.aiapps.blockway', category: 'Jogos',
+      id: FEATURED_BLOCKWAY_APP_ID, name: 'BlockWay', description: 'Jogo de blocos em fase inicial.', version: '1.1.9', packageName: 'com.brynforge.blockway.game', category: 'Jogos',
       iconData: 'data:image/jpeg;base64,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', htmlContent: '', htmlUrl: null, downloaded: false, fileHandle: null
     };
     // ===== MODIFICAÇÃO: Goal Rush adicionado ao lado direito do Dicionário de códigos, com ícone e APK v4.0.0. =====
     const FEATURED_GOAL_RUSH_APP_ID = 'blux-featured-goal-rush-v1';
     const FEATURED_GOAL_RUSH_APK_URL = 'https://github.com/ai-apps-spec/Goal-Rush---futebol-2D/releases/download/Goal-Rush-futebol-2D/goal-rush.v4.0.0.apk';
     const FEATURED_GOAL_RUSH_APP = {
-      id: FEATURED_GOAL_RUSH_APP_ID, name: 'Goal Rush', description: 'Jogo de futebol 2D.', version: '4.0.0', packageName: '', category: 'Jogos',
+      id: FEATURED_GOAL_RUSH_APP_ID, name: 'Goal Rush', description: 'Jogo de futebol 2D.', version: '4.0.0', packageName: 'com.htmlapp.goalrush.zheh', category: 'Jogos',
       iconData: 'data:image/jpeg;base64,' + (
         '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/'
         + '2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wgARCAEAAQADASIAAhEBAxEB/8QA'
@@ -5918,7 +5942,7 @@
     const FEATURED_PLANEJAR_ESTUDOS_APP_ID = 'blux-featured-planejar-estudos-v1';
     const FEATURED_PLANEJAR_ESTUDOS_APK_URL = 'https://github.com/ai-apps-spec/Planejar-estudos-App/releases/download/Planejar-estudos-app/planejar-estudos-v1.0.0.apk';
     const FEATURED_PLANEJAR_ESTUDOS_APP = {
-      id: FEATURED_PLANEJAR_ESTUDOS_APP_ID, name: 'Planejar estudos', description: 'Organize seus estudos com flashcards, cronograma, timer de foco e acompanhamento de progresso.\nSeus dados ficam salvos no próprio aparelho, simples, leve e totalmente gratuito!', version: '1.0.0', packageName: '', category: 'Educação',
+      id: FEATURED_PLANEJAR_ESTUDOS_APP_ID, name: 'Planejar estudos', description: 'Organize seus estudos com flashcards, cronograma, timer de foco e acompanhamento de progresso.\nSeus dados ficam salvos no próprio aparelho, simples, leve e totalmente gratuito!', version: '1.0.0', packageName: 'com.htmlapp.planejarestudos.app', category: 'Educação',
       iconData: 'data:image/png;base64,' + (
         'iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAACwWklEQVR42uz9d6Au11UfDP/WnvKU0889t+jqqsu2JDe54IIpBgdIghNKImECBEIL'
         + 'Kc6bxCHwfeFDViBvwhscAnxAbENM6EgQjAPGYMA2YBtX2bItybLVb++nPmVm7/X+safs2bP3zDznFl0bHfvROfcp88zM3qv91lq/RbjCf5iZ3vtG'
@@ -6642,9 +6666,9 @@
     const searchMarqueeCopy = document.getElementById('searchMarqueeCopy');
     // ===== MODIFICAÇÃO: textos adicionais da interface localizados nos quatro idiomas disponíveis. =====
     const translations = {
-      'pt-BR': { title: 'Blux — Loja de aplicativos', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicativos ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'Os apps certos para<br>o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e se divertir — tudo em um só lugar.', popular: 'Aplicativos populares', popularDescription: 'Uma seleção para você começar a explorar.', cardInstructions: 'Clique sobre o card dos apps ou jogos para ver mais.', categories: 'Categorias', all: 'Todos', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Nenhum aplicativo cadastrado ainda.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra seus próximos aplicativos favoritos.', explore: 'Explorar apps', footer: 'Blux · Sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionado ✓', downloadLoadError: 'Não foi possível carregar o app. Tente novamente.', downloadPreparing: 'Carregando app...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados do aplicativo', fileLabel: 'Arquivo index.html', nameLabel: 'Nome do app', next: 'Próximo', step2Title: 'Detalhes do aplicativo', versionLabel: 'Versão', descriptionLabel: 'Descrição' /* MODIFICAÇÃO: rótulo em português do Brasil. */, yes: 'Sim', no: 'Não', iconLabel: 'Ícone do app', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esse app?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Baixar esse app?', updateApp: 'Atualizar app', updateTitle: 'Atualize seu app', updateVersionLabel: 'Versão do app', updateFileLabel: 'Arquivo index.html', updateCancel: 'Cancelar', updateSuccess: 'App atualizado na Blux.', downloadButton: 'Baixar', installed: 'Instalado ✓', notInstalled: 'Não instalado', fileError: 'Selecione um arquivo chamado index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'App publicado na Blux.', publishPending: 'Publicando…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Arquivo do app baixado pelo navegador.',storageError: 'Não foi possível salvar este app neste navegador.', emptyCatalog: 'Nenhum aplicativo cadastrado ainda.', pwaInstall: 'Instalar como app', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Compartilhar e depois em "Adicionar à Tela de Início".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar app" ou "Adicionar à tela inicial".', pwaNeedsHttps: 'Para instalar, abra a Blux por um endereço https:// (ou localhost).', pwaNotFound: 'App não encontrado nesta Blux.', pwaInstalledMsg: 'App instalado. Abra-o pela tela inicial.' , languageNamePtBr: 'Português (Brasil)', languageNamePtPt: 'Português (Portugal)', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', languageNameJa: 'Japonês', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve terá jogos também aqui na Blux, e mais apps.', reportFailureButton: 'Reportar falha', reportFailureTitle: 'Encontrou alguma falha na Blux?', reportFailureContact: 'Fale com:', playProtectTitle: 'Sobre o Play Protect', playProtectText: 'O Play Protect pode dizer que a Blux é nociva só porque ela é uma loja fora da Play Store que instala apps. Nem a Blux nem os apps que estão nela são nocivos: a instalação sempre passa pelo instalador oficial do Android e só acontece com a sua confirmação.', descriptionFallback: 'Descrição não informada.', appFallbackCategory: 'Aplicativo', brandAria: 'Blux início', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicativos ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'Calculando…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' foi baixado.', downloadCompleteMessage: '⚠️ Confira o gerenciador de arquivos para localizar o APK. Depois de instalar o app ou jogo, lembre-se de apagar o arquivo APK. ⚠️', directInstallReadyMessage: 'O instalador do Android será aberto em seguida. O APK não será salvo no gerenciador de arquivos.', directInstallPreparing: 'Preparando a instalação direta…', installerOpenError: 'Não foi possível abrir o instalador nativo do Android a partir da Blux. Tente novamente.', downloadStartedSuffix: ': download iniciado', installerDownloadMessage: 'Quando o download terminar, toque na notificação de download concluído (ou no arquivo APK baixado) e o instalador de pacotes nativo do Android será aberto para concluir a instalação. Depois de instalar, apague o arquivo APK.'},
-      'pt-PT': { title: 'Blux — Loja de aplicações', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicações ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'As aplicações certas<br>para o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e divertir-se — tudo num só lugar.', popular: 'Aplicações populares', popularDescription: 'Uma seleção para começar a explorar.', cardInstructions: 'Clique no cartão das aplicações ou dos jogos para ver mais.', categories: 'Categorias', all: 'Todas', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Ainda não há aplicações adicionadas.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra as suas próximas aplicações favoritas.', explore: 'Explorar aplicações', footer: 'Blux · A sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionada ✓', downloadLoadError: 'Não foi possível carregar a aplicação. Tente novamente.', downloadPreparing: 'A carregar a aplicação...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados da aplicação', fileLabel: 'Ficheiro index.html', nameLabel: 'Nome da aplicação', next: 'Seguinte', step2Title: 'Detalhes da aplicação', versionLabel: 'Versão', descriptionLabel: 'Descrição', yes: 'Sim', no: 'Não', iconLabel: 'Ícone da aplicação', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esta aplicação?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Transferir esta aplicação?', updateApp: 'Atualizar app', updateTitle: 'Atualize a sua aplicação', updateVersionLabel: 'Versão da aplicação', updateFileLabel: 'Ficheiro index.html', updateCancel: 'Cancelar', updateSuccess: 'Aplicação atualizada na Blux.', downloadButton: 'Baixar', installed: 'Instalada ✓', notInstalled: 'Não instalada', fileError: 'Selecione um ficheiro com o nome index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'Aplicação publicada na Blux.', publishPending: 'A publicar…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Ficheiro da aplicação transferido pelo navegador.',storageError: 'Não foi possível guardar esta aplicação neste navegador.', emptyCatalog: 'Ainda não há aplicações adicionadas.', pwaInstall: 'Instalar como aplicação', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Partilhar e depois em "Adicionar ao ecrã principal".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".', pwaNeedsHttps: 'Para instalar, abra a Blux através de um endereço https:// (ou localhost).', pwaNotFound: 'Aplicação não encontrada nesta Blux.', pwaInstalledMsg: 'Aplicação instalada. Abra-a a partir do ecrã principal.' , languageNamePtBr: 'Português do Brasil', languageNamePtPt: 'Português de Portugal', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', languageNameJa: 'Japonês', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve, também haverá jogos e mais aplicações na Blux.', reportFailureButton: 'Reportar falha', reportFailureTitle: 'Encontrou alguma falha na Blux?', reportFailureContact: 'Fale com:', playProtectTitle: 'Sobre o Play Protect', playProtectText: 'O Play Protect pode dizer que a Blux é nociva só porque é uma loja fora da Play Store que instala aplicações. Nem a Blux nem as aplicações que estão nela são nocivas: a instalação passa sempre pelo instalador oficial do Android e só acontece com a sua confirmação.', descriptionFallback: 'Descrição não indicada.', appFallbackCategory: 'Aplicação', brandAria: 'Início da Blux', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicações ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'A calcular…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' foi transferido.', downloadCompleteMessage: '⚠️ Verifique o gestor de ficheiros para localizar o APK. Depois de instalar a aplicação ou o jogo, lembre-se de apagar o ficheiro APK. ⚠️', directInstallReadyMessage: 'O instalador do Android será aberto em seguida. O APK não será guardado no gestor de ficheiros.', directInstallPreparing: 'A preparar a instalação direta…', installerOpenError: 'Não foi possível abrir o instalador nativo do Android a partir da Blux. Tente novamente.', downloadStartedSuffix: ': transferência iniciada', installerDownloadMessage: 'Quando a transferência terminar, toque na notificação de transferência concluída (ou no ficheiro APK transferido) e o instalador de pacotes nativo do Android será aberto para concluir a instalação. Depois de instalar, apague o ficheiro APK.'},
-      en: { title: 'Blux — App Store', menu: 'Menu', close: 'Close menu', languages: 'Languages', themes: 'Themes', light: 'Light', dark: 'Dark', search: 'Search apps or games...', featured: 'Featured', eyebrow: 'Discover something new', hero: 'The right apps for<br>your everyday life.', heroDescription: 'Explore amazing tools to work, learn, create, and have fun — all in one place.', popular: 'Popular apps', popularDescription: 'A selection to get you started.', cardInstructions: 'Click an app or game card to see more.', categories: 'Categories', all: 'All', productivity: 'Productivity', design: 'Design', finance: 'Finance', entertainment: 'Entertainment', empty: 'No apps have been added yet.', bannerTitle: 'A simple and secure experience', bannerDescription: 'Discover your next favorite apps.', explore: 'Explore apps', footer: 'Blux · Your next discovery is one click away.', install: 'Install', added: 'Added ✓', downloadLoadError: 'Could not load the app. Please try again.', downloadPreparing: 'Loading app...', publishButton: 'Publish app', publishTitle: 'Publish app', closeDialog: 'Close', step1Title: 'App information', fileLabel: 'index.html file', nameLabel: 'App name', next: 'Next', step2Title: 'App details', versionLabel: 'Version', descriptionLabel: 'Description' /* MODIFICAÇÃO: rótulo em inglês. */, yes: 'Yes', no: 'No', iconLabel: 'App icon', chooseImage: 'Choose image', noImageSelected: 'No image selected', packageLabel: 'Package name', packagePlaceholder: 'com.example.app', categoryLabel: 'Category', confirmPublish: 'Do you want to publish this app?', cancelQuestion: 'Do you want to cancel?', back: '← Back', ok: 'OK', downloadQuestion: 'Download this app?', updateApp: 'Update app', updateTitle: 'Update your app', updateVersionLabel: 'App version', updateFileLabel: 'index.html file', updateCancel: 'Cancel', updateSuccess: 'App updated in Blux.', downloadButton: 'Download', installed: 'Installed ✓', notInstalled: 'Not installed', fileError: 'Choose a file named index.html.', detailsError: 'Complete every field, including category, and choose an icon.', publishSuccess: 'App published to Blux.', publishPending: 'Publishing…', publishFailure: 'Could not publish. Please try again.', downloadSuccess: 'App file downloaded by the browser.',storageError: 'This app could not be saved in this browser.', emptyCatalog: 'No apps have been added yet.', pwaInstall: 'Install as app', viewerBack: 'Back', pwaInstallNow: 'Install', pwaBack: 'Blux', pwaIos: 'On iPhone/iPad, tap Share and then "Add to Home Screen".', pwaUnsupported: 'If the Install button does not show up, open the browser menu and choose "Install app" or "Add to Home screen".', pwaNeedsHttps: 'To install, open Blux over an https:// address (or localhost).', pwaNotFound: 'App not found in this Blux.', pwaInstalledMsg: 'App installed. Open it from your home screen.' , languageNamePtBr: 'Brazilian Portuguese', languageNamePtPt: 'European Portuguese', languageNameEn: 'English', languageNameEs: 'Spanish', languageNameJa: 'Japanese', gamesHelpAria: 'What is new', gamesHelpDialog: 'What is new at Blux', gamesHelpText: 'Games and more apps are coming soon to Blux.', reportFailureButton: 'Report a bug', reportFailureTitle: 'Found a bug in Blux?', reportFailureContact: 'Contact:', playProtectTitle: 'About Play Protect', playProtectText: 'Play Protect may call Blux harmful just because it is a store outside the Play Store that installs apps. Neither Blux nor the apps in it are harmful: installation always goes through the official Android installer and only happens with your confirmation.', descriptionFallback: 'No description provided.', appFallbackCategory: 'App', brandAria: 'Blux home', openMenu: 'Open menu', drawerAria: 'Side menu', searchAria: 'Search apps or games', sizeLabel: 'Size', sizeLoading: 'Calculating…', sizeUnavailable: 'Unavailable', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' was downloaded.', downloadCompleteMessage: '⚠️ Check your file manager to find the APK. After installing the app or game, remember to delete the APK file. ⚠️', directInstallReadyMessage: 'The Android installer will open next. The APK will not be saved in the file manager.', directInstallPreparing: 'Preparing direct installation…', installerOpenError: 'The native Android installer could not be opened from Blux. Please try again.', downloadStartedSuffix: ': download started', installerDownloadMessage: 'When the download finishes, tap the completed-download notification (or the downloaded APK file) and the native Android package installer will open to finish the installation. After installing, delete the APK file.'},
+      'pt-BR': { title: 'Blux — Loja de aplicativos', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicativos ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'Os apps certos para<br>o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e se divertir — tudo em um só lugar.', popular: 'Aplicativos populares', popularDescription: 'Uma seleção para você começar a explorar.', cardInstructions: 'Clique sobre o card dos apps ou jogos para ver mais.', categories: 'Categorias', all: 'Todos', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Nenhum aplicativo cadastrado ainda.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra seus próximos aplicativos favoritos.', explore: 'Explorar apps', footer: 'Blux · Sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionado ✓', downloadLoadError: 'Não foi possível carregar o app. Tente novamente.', downloadPreparing: 'Carregando app...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados do aplicativo', fileLabel: 'Arquivo index.html', nameLabel: 'Nome do app', next: 'Próximo', step2Title: 'Detalhes do aplicativo', versionLabel: 'Versão', descriptionLabel: 'Descrição' /* MODIFICAÇÃO: rótulo em português do Brasil. */, yes: 'Sim', no: 'Não', iconLabel: 'Ícone do app', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esse app?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Baixar esse app?', updateApp: 'Atualizar app', updateTitle: 'Atualize seu app', updateVersionLabel: 'Versão do app', updateFileLabel: 'Arquivo index.html', updateCancel: 'Cancelar', updateSuccess: 'App atualizado na Blux.', downloadButton: 'Baixar', openButton: 'Abrir', updateButton: 'Atualizar', installed: 'Instalado ✓', notInstalled: 'Não instalado', fileError: 'Selecione um arquivo chamado index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'App publicado na Blux.', publishPending: 'Publicando…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Arquivo do app baixado pelo navegador.',storageError: 'Não foi possível salvar este app neste navegador.', emptyCatalog: 'Nenhum aplicativo cadastrado ainda.', pwaInstall: 'Instalar como app', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Compartilhar e depois em "Adicionar à Tela de Início".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar app" ou "Adicionar à tela inicial".', pwaNeedsHttps: 'Para instalar, abra a Blux por um endereço https:// (ou localhost).', pwaNotFound: 'App não encontrado nesta Blux.', pwaInstalledMsg: 'App instalado. Abra-o pela tela inicial.' , languageNamePtBr: 'Português (Brasil)', languageNamePtPt: 'Português (Portugal)', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', languageNameJa: 'Japonês', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve terá jogos também aqui na Blux, e mais apps.', holidayWelcomeTitle: 'Feliz natal e ano novo!', exitConfirmTitle: 'Deseja sair da Blux?', reportFailureButton: 'Reportar falha', reportFailureTitle: 'Encontrou alguma falha na Blux?', reportFailureContact: 'Fale com:', playProtectTitle: 'Sobre o Play Protect', playProtectText: 'O Play Protect pode dizer que a Blux é nociva só porque ela é uma loja fora da Play Store que instala apps. Nem a Blux nem os apps que estão nela são nocivos: a instalação sempre passa pelo instalador oficial do Android e só acontece com a sua confirmação.', descriptionFallback: 'Descrição não informada.', appFallbackCategory: 'Aplicativo', brandAria: 'Blux início', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicativos ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'Calculando…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' foi baixado.', downloadCompleteMessage: '⚠️ Confira o gerenciador de arquivos para localizar o APK. Depois de instalar o app ou jogo, lembre-se de apagar o arquivo APK. ⚠️', directInstallReadyMessage: 'O instalador do Android será aberto em seguida. O APK não será salvo no gerenciador de arquivos.', directInstallPreparing: 'Preparando a instalação direta…', installerOpenError: 'Não foi possível abrir o instalador nativo do Android a partir da Blux. Tente novamente.', downloadStartedSuffix: ': download iniciado', installerDownloadMessage: 'Quando o download terminar, toque na notificação de download concluído (ou no arquivo APK baixado) e o instalador de pacotes nativo do Android será aberto para concluir a instalação. Depois de instalar, apague o arquivo APK.'},
+      'pt-PT': { title: 'Blux — Loja de aplicações', menu: 'Menu', close: 'Fechar menu', languages: 'Idiomas', themes: 'Temas', light: 'Claro', dark: 'Escuro', search: 'Pesquisar aplicações ou jogos...', featured: 'Destaque', eyebrow: 'Descubra algo novo', hero: 'As aplicações certas<br>para o seu dia a dia.', heroDescription: 'Explore ferramentas incríveis para trabalhar, aprender, criar e divertir-se — tudo num só lugar.', popular: 'Aplicações populares', popularDescription: 'Uma seleção para começar a explorar.', cardInstructions: 'Clique no cartão das aplicações ou dos jogos para ver mais.', categories: 'Categorias', all: 'Todas', productivity: 'Produtividade', design: 'Design', finance: 'Finanças', entertainment: 'Entretenimento', empty: 'Ainda não há aplicações adicionadas.', bannerTitle: 'Uma experiência simples e segura', bannerDescription: 'Descubra as suas próximas aplicações favoritas.', explore: 'Explorar aplicações', footer: 'Blux · A sua próxima descoberta está a um clique.', install: 'Instalar', added: 'Adicionada ✓', downloadLoadError: 'Não foi possível carregar a aplicação. Tente novamente.', downloadPreparing: 'A carregar a aplicação...', publishButton: 'Publicar app', publishTitle: 'Publicar app', closeDialog: 'Fechar', step1Title: 'Dados da aplicação', fileLabel: 'Ficheiro index.html', nameLabel: 'Nome da aplicação', next: 'Seguinte', step2Title: 'Detalhes da aplicação', versionLabel: 'Versão', descriptionLabel: 'Descrição', yes: 'Sim', no: 'Não', iconLabel: 'Ícone da aplicação', chooseImage: 'Escolher imagem', noImageSelected: 'Nenhuma imagem selecionada', packageLabel: 'Nome do pacote', packagePlaceholder: 'com.exemplo.app', categoryLabel: 'Categoria', confirmPublish: 'Deseja publicar esta aplicação?', cancelQuestion: 'Deseja cancelar?', back: '← Voltar', ok: 'Ok', downloadQuestion: 'Transferir esta aplicação?', updateApp: 'Atualizar app', updateTitle: 'Atualize a sua aplicação', updateVersionLabel: 'Versão da aplicação', updateFileLabel: 'Ficheiro index.html', updateCancel: 'Cancelar', updateSuccess: 'Aplicação atualizada na Blux.', downloadButton: 'Baixar', openButton: 'Abrir', updateButton: 'Atualizar', installed: 'Instalada ✓', notInstalled: 'Não instalada', fileError: 'Selecione um ficheiro com o nome index.html.', detailsError: 'Preencha todos os campos, incluindo a categoria, e escolha um ícone.', publishSuccess: 'Aplicação publicada na Blux.', publishPending: 'A publicar…', publishFailure: 'Não foi possível publicar. Tente novamente.', downloadSuccess: 'Ficheiro da aplicação transferido pelo navegador.',storageError: 'Não foi possível guardar esta aplicação neste navegador.', emptyCatalog: 'Ainda não há aplicações adicionadas.', pwaInstall: 'Instalar como aplicação', viewerBack: 'Voltar', pwaInstallNow: 'Instalar', pwaBack: 'Blux', pwaIos: 'No iPhone/iPad, toque em Partilhar e depois em "Adicionar ao ecrã principal".', pwaUnsupported: 'Se o botão Instalar não aparecer, abra o menu do navegador e escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".', pwaNeedsHttps: 'Para instalar, abra a Blux através de um endereço https:// (ou localhost).', pwaNotFound: 'Aplicação não encontrada nesta Blux.', pwaInstalledMsg: 'Aplicação instalada. Abra-a a partir do ecrã principal.' , languageNamePtBr: 'Português do Brasil', languageNamePtPt: 'Português de Portugal', languageNameEn: 'Inglês', languageNameEs: 'Espanhol', languageNameJa: 'Japonês', gamesHelpAria: 'Informações sobre novidades', gamesHelpDialog: 'Novidades da Blux', gamesHelpText: 'Em breve, também haverá jogos e mais aplicações na Blux.', holidayWelcomeTitle: 'Feliz Natal e Ano Novo!', exitConfirmTitle: 'Deseja sair da Blux?', reportFailureButton: 'Reportar falha', reportFailureTitle: 'Encontrou alguma falha na Blux?', reportFailureContact: 'Fale com:', playProtectTitle: 'Sobre o Play Protect', playProtectText: 'O Play Protect pode dizer que a Blux é nociva só porque é uma loja fora da Play Store que instala aplicações. Nem a Blux nem as aplicações que estão nela são nocivas: a instalação passa sempre pelo instalador oficial do Android e só acontece com a sua confirmação.', descriptionFallback: 'Descrição não indicada.', appFallbackCategory: 'Aplicação', brandAria: 'Início da Blux', openMenu: 'Abrir menu', drawerAria: 'Menu lateral', searchAria: 'Pesquisar aplicações ou jogos', sizeLabel: 'Tamanho', sizeLoading: 'A calcular…', sizeUnavailable: 'Indisponível', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' foi transferido.', downloadCompleteMessage: '⚠️ Verifique o gestor de ficheiros para localizar o APK. Depois de instalar a aplicação ou o jogo, lembre-se de apagar o ficheiro APK. ⚠️', directInstallReadyMessage: 'O instalador do Android será aberto em seguida. O APK não será guardado no gestor de ficheiros.', directInstallPreparing: 'A preparar a instalação direta…', installerOpenError: 'Não foi possível abrir o instalador nativo do Android a partir da Blux. Tente novamente.', downloadStartedSuffix: ': transferência iniciada', installerDownloadMessage: 'Quando a transferência terminar, toque na notificação de transferência concluída (ou no ficheiro APK transferido) e o instalador de pacotes nativo do Android será aberto para concluir a instalação. Depois de instalar, apague o ficheiro APK.'},
+      en: { title: 'Blux — App Store', menu: 'Menu', close: 'Close menu', languages: 'Languages', themes: 'Themes', light: 'Light', dark: 'Dark', search: 'Search apps or games...', featured: 'Featured', eyebrow: 'Discover something new', hero: 'The right apps for<br>your everyday life.', heroDescription: 'Explore amazing tools to work, learn, create, and have fun — all in one place.', popular: 'Popular apps', popularDescription: 'A selection to get you started.', cardInstructions: 'Click an app or game card to see more.', categories: 'Categories', all: 'All', productivity: 'Productivity', design: 'Design', finance: 'Finance', entertainment: 'Entertainment', empty: 'No apps have been added yet.', bannerTitle: 'A simple and secure experience', bannerDescription: 'Discover your next favorite apps.', explore: 'Explore apps', footer: 'Blux · Your next discovery is one click away.', install: 'Install', added: 'Added ✓', downloadLoadError: 'Could not load the app. Please try again.', downloadPreparing: 'Loading app...', publishButton: 'Publish app', publishTitle: 'Publish app', closeDialog: 'Close', step1Title: 'App information', fileLabel: 'index.html file', nameLabel: 'App name', next: 'Next', step2Title: 'App details', versionLabel: 'Version', descriptionLabel: 'Description' /* MODIFICAÇÃO: rótulo em inglês. */, yes: 'Yes', no: 'No', iconLabel: 'App icon', chooseImage: 'Choose image', noImageSelected: 'No image selected', packageLabel: 'Package name', packagePlaceholder: 'com.example.app', categoryLabel: 'Category', confirmPublish: 'Do you want to publish this app?', cancelQuestion: 'Do you want to cancel?', back: '← Back', ok: 'OK', downloadQuestion: 'Download this app?', updateApp: 'Update app', updateTitle: 'Update your app', updateVersionLabel: 'App version', updateFileLabel: 'index.html file', updateCancel: 'Cancel', updateSuccess: 'App updated in Blux.', downloadButton: 'Download', openButton: 'Open', updateButton: 'Update', installed: 'Installed ✓', notInstalled: 'Not installed', fileError: 'Choose a file named index.html.', detailsError: 'Complete every field, including category, and choose an icon.', publishSuccess: 'App published to Blux.', publishPending: 'Publishing…', publishFailure: 'Could not publish. Please try again.', downloadSuccess: 'App file downloaded by the browser.',storageError: 'This app could not be saved in this browser.', emptyCatalog: 'No apps have been added yet.', pwaInstall: 'Install as app', viewerBack: 'Back', pwaInstallNow: 'Install', pwaBack: 'Blux', pwaIos: 'On iPhone/iPad, tap Share and then "Add to Home Screen".', pwaUnsupported: 'If the Install button does not show up, open the browser menu and choose "Install app" or "Add to Home screen".', pwaNeedsHttps: 'To install, open Blux over an https:// address (or localhost).', pwaNotFound: 'App not found in this Blux.', pwaInstalledMsg: 'App installed. Open it from your home screen.' , languageNamePtBr: 'Brazilian Portuguese', languageNamePtPt: 'European Portuguese', languageNameEn: 'English', languageNameEs: 'Spanish', languageNameJa: 'Japanese', gamesHelpAria: 'What is new', gamesHelpDialog: 'What is new at Blux', gamesHelpText: 'Games and more apps are coming soon to Blux.', holidayWelcomeTitle: 'Merry Christmas and Happy New Year!', exitConfirmTitle: 'Do you want to leave Blux?', reportFailureButton: 'Report a bug', reportFailureTitle: 'Found a bug in Blux?', reportFailureContact: 'Contact:', playProtectTitle: 'About Play Protect', playProtectText: 'Play Protect may call Blux harmful just because it is a store outside the Play Store that installs apps. Neither Blux nor the apps in it are harmful: installation always goes through the official Android installer and only happens with your confirmation.', descriptionFallback: 'No description provided.', appFallbackCategory: 'App', brandAria: 'Blux home', openMenu: 'Open menu', drawerAria: 'Side menu', searchAria: 'Search apps or games', sizeLabel: 'Size', sizeLoading: 'Calculating…', sizeUnavailable: 'Unavailable', sizeBytes: 'bytes', sizeKB: 'KB', sizeMB: 'MB', sizeGB: 'GB', downloadCompleteSuffix: ' was downloaded.', downloadCompleteMessage: '⚠️ Check your file manager to find the APK. After installing the app or game, remember to delete the APK file. ⚠️', directInstallReadyMessage: 'The Android installer will open next. The APK will not be saved in the file manager.', directInstallPreparing: 'Preparing direct installation…', installerOpenError: 'The native Android installer could not be opened from Blux. Please try again.', downloadStartedSuffix: ': download started', installerDownloadMessage: 'When the download finishes, tap the completed-download notification (or the downloaded APK file) and the native Android package installer will open to finish the installation. After installing, delete the APK file.'},
     };
     // MODIFICAÇÃO: traducciones completas para Español.
     translations.es = {
@@ -6707,6 +6731,8 @@
       updateCancel: "Cancelar",
       updateSuccess: "App actualizada en Blux.",
       downloadButton: "Descargar",
+      openButton: "Abrir",
+      updateButton: "Actualizar",
       installed: "Instalada ✓",
       notInstalled: "No instalada",
       fileError: "Selecciona un archivo llamado index.html.",
@@ -6734,6 +6760,8 @@
       gamesHelpAria: "Información sobre novedades",
       gamesHelpDialog: "Novedades de Blux",
       gamesHelpText: "Pronto también habrá juegos y más apps en Blux.",
+      holidayWelcomeTitle: "¡Feliz Navidad y Año Nuevo!",
+      exitConfirmTitle: "¿Quieres salir de Blux?",
       reportFailureButton: "Reportar un fallo",
       reportFailureTitle: "¿Encontraste algún fallo en Blux?",
       reportFailureContact: "Habla con:",
@@ -6822,6 +6850,8 @@
       updateCancel: "キャンセル",
       updateSuccess: "Bluxでアプリが更新されました。",
       downloadButton: "ダウンロード",
+      openButton: "開く",
+      updateButton: "更新",
       installed: "インストール済み ✓",
       notInstalled: "未インストール",
       fileError: "index.html という名前のファイルを選択してください。",
@@ -6849,6 +6879,8 @@
       gamesHelpAria: "新着情報",
       gamesHelpDialog: "Bluxの新着情報",
       gamesHelpText: "近日、Bluxにゲームや新しいアプリが追加されます。",
+      holidayWelcomeTitle: "メリークリスマス＆あけましておめでとうございます！",
+      exitConfirmTitle: "Bluxを終了しますか？",
       reportFailureButton: "不具合を報告",
       reportFailureTitle: "Bluxで不具合を見つけましたか？",
       reportFailureContact: "連絡先:",
@@ -7021,6 +7053,10 @@
       document.getElementById('gamesHelpButton').setAttribute('aria-label', t.gamesHelpAria);
       document.getElementById('gamesHelpPopover').setAttribute('aria-label', t.gamesHelpDialog);
       document.querySelector('#gamesHelpPopover p').textContent = t.gamesHelpText;
+      // MODIFICAÇÃO: boas-vindas e idioma do app acompanham o idioma selecionado.
+      document.getElementById('holidayWelcomeTitle').textContent = t.holidayWelcomeTitle;
+      document.getElementById('holidayWelcomeClose').setAttribute('aria-label', t.closeDialog);
+      if (window.BluxNative && typeof window.BluxNative.setLanguage === 'function') window.BluxNative.setLanguage(currentLanguage);
       // MODIFICAÇÃO: aviso sobre o Play Protect acompanha o idioma selecionado.
       document.getElementById('playProtectTitle').textContent = t.playProtectTitle;
       document.getElementById('playProtectText').textContent = t.playProtectText;
@@ -7030,6 +7066,10 @@
       document.getElementById('reportFailureTitle').textContent = t.reportFailureTitle;
       document.getElementById('reportFailureContactLabel').textContent = t.reportFailureContact;
       document.getElementById('reportFailureClose').setAttribute('aria-label', t.closeDialog);
+      // MODIFICAÇÃO: confirmação de saída acompanha o idioma selecionado.
+      document.getElementById('exitConfirmTitle').textContent = t.exitConfirmTitle;
+      document.getElementById('exitConfirmYes').textContent = t.yes;
+      document.getElementById('exitConfirmNo').textContent = t.no;
       document.querySelectorAll('#categories .chip').forEach(chip => { const key = CATEGORY_TRANSLATION_KEYS[chip.dataset.category]; if (key) chip.textContent = t[key]; });
       document.getElementById('drawerTitle').textContent = t.menu;
       document.getElementById('drawerClose').setAttribute('aria-label', t.close);
@@ -7063,7 +7103,7 @@
       document.getElementById('exploreLink').textContent = t.explore;
       document.getElementById('footerText').textContent = t.footer;
       // ===== MODIFICAÇÃO: localizada apenas a interface ainda existente, sem referências ao antigo formulário de publicação. =====
-      const localizedElements = { downloadQuestion: 'downloadQuestion', downloadNo: 'no', downloadYes: 'yes', updateTitle: 'updateTitle', updateVersionLabel: 'updateVersionLabel', updateFileLabel: 'updateFileLabel', updateCancel: 'updateCancel', updateSubmit: 'updateApp', appDetailsVersionLabel: 'versionLabel', appDetailsPackageLabel: 'packageLabel', appDetailsSizeLabel: 'sizeLabel', appDetailsCategoryLabel: 'categoryLabel', appDetailsDescriptionLabel: 'descriptionLabel', appDetailsUpdateButton: 'updateApp', appDetailsDownloadButton: 'downloadButton' };
+      const localizedElements = { downloadQuestion: 'downloadQuestion', downloadNo: 'no', downloadYes: 'yes', updateTitle: 'updateTitle', updateVersionLabel: 'updateVersionLabel', updateFileLabel: 'updateFileLabel', updateCancel: 'updateCancel', updateSubmit: 'updateApp', appDetailsVersionLabel: 'versionLabel', appDetailsPackageLabel: 'packageLabel', appDetailsSizeLabel: 'sizeLabel', appDetailsCategoryLabel: 'categoryLabel', appDetailsDescriptionLabel: 'descriptionLabel', appDetailsUpdateButton: 'updateApp', };
       Object.entries(localizedElements).forEach(([id, key]) => { const element = document.getElementById(id); if (element) element.textContent = t[key]; });
       document.getElementById('updateClose').setAttribute('aria-label', t.closeDialog);
       document.getElementById('appDetailsClose').setAttribute('aria-label', t.closeDialog);
@@ -7153,23 +7193,71 @@
         result = bridge[methodName](apkUrlForBluxApp(app.id), app.name);
       }
       if (result && typeof result.then === 'function') await result;
-      document.getElementById('downloadCompleteTitle').textContent = `${app.name}${t.downloadCompleteSuffix}`;
-      document.getElementById('downloadCompleteMessage').textContent = t.directInstallReadyMessage;
-      modal.hidden = false;
-      syncBackgroundInert();
-      document.getElementById('downloadCompleteClose').focus();
+      // MODIFICAÇÃO: só confirma "foi baixado" quando o app avisar que o
+      // download terminou de verdade (BluxInstallOpened); até lá, preparando.
+      pendingDownloadApp = app;
       return true;
     }
     // ===== MODIFICAÇÃO: retorno do APK próprio da Blux sobre a instalação direta. =====
+    let pendingDownloadApp = null;
     window.BluxInstallFailed = function (message) {
+      pendingDownloadApp = null;
       document.getElementById('downloadCompleteModal').hidden = true;
       syncBackgroundInert();
       if (message) showToast(message);
     };
+    // Chamado pelo app somente depois que o APK foi baixado e o instalador abriu.
     window.BluxInstallOpened = function () {
       const t = translations[currentLanguage];
+      if (pendingDownloadApp) {
+        document.getElementById('downloadCompleteTitle').textContent = `${pendingDownloadApp.name}${t.downloadCompleteSuffix}`;
+        pendingDownloadApp = null;
+      }
       document.getElementById('downloadCompleteMessage').textContent = t.directInstallReadyMessage;
+      const modal = document.getElementById('downloadCompleteModal');
+      modal.hidden = false;
+      syncBackgroundInert();
+      document.getElementById('downloadCompleteClose').focus();
+      render();
     };
+    // ===== MODIFICAÇÃO: botão Baixar/Abrir/Atualizar conforme o app instalado no aparelho. =====
+    function compareBluxVersions(a, b) {
+      const pa = String(a || '').replace(/^[vV]/, '').split('.').map(part => parseInt(part, 10) || 0);
+      const pb = String(b || '').replace(/^[vV]/, '').split('.').map(part => parseInt(part, 10) || 0);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+      }
+      return 0;
+    }
+    function installedVersionOf(app) {
+      try {
+        if (app && app.packageName && window.BluxNative && typeof window.BluxNative.installedVersion === 'function') {
+          return window.BluxNative.installedVersion(app.packageName) || '';
+        }
+      } catch (error) {}
+      return '';
+    }
+    function appActionState(app) {
+      const installedVersion = installedVersionOf(app);
+      if (!installedVersion) return 'download';
+      return compareBluxVersions(app.version, installedVersion) > 0 ? 'update' : 'open';
+    }
+    function appActionLabel(app, t) {
+      const state = appActionState(app);
+      return state === 'open' ? t.openButton : state === 'update' ? t.updateButton : t.downloadButton;
+    }
+    function runAppAction(app) {
+      if (appActionState(app) === 'open') {
+        try {
+          if (window.BluxNative.openApp(app.packageName)) return;
+        } catch (error) {}
+      }
+      runAppDownloadAction(app.id);
+    }
+    // Ao voltar para a Blux (ex.: depois de instalar), os botões se atualizam.
+    window.addEventListener('focus', () => render());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+    // ===== FIM DA MODIFICAÇÃO: botão conforme instalado. =====
     function apkUrlForBluxApp(appId) {
       // MODIFICAÇÃO: botão Baixar da Pryx baixa o APK direto.
       if (appId === FEATURED_PRYX_APP_ID) return FEATURED_PRYX_APK_URL;
@@ -7255,9 +7343,11 @@
       const category = document.createElement('span'); category.className = 'custom-app-category'; category.textContent = getLocalizedAppCategory(app);
       const description = document.createElement('p'); description.className = 'custom-app-meta'; description.textContent = getLocalizedAppDescription(app);
       const actions = document.createElement('div'); actions.className = 'custom-card-actions';
-      const download = document.createElement('button'); download.type = 'button'; download.className = 'custom-card-download'; download.textContent = t.downloadButton;
-      download.setAttribute('aria-label', `${t.downloadButton} ${app.name}`);
-      download.addEventListener('click', event => { event.stopPropagation(); runAppDownloadAction(app.id); });
+      const download = document.createElement('button'); download.type = 'button'; download.className = 'custom-card-download';
+      const actionLabel = appActionLabel(app, t);
+      download.textContent = actionLabel;
+      download.setAttribute('aria-label', `${actionLabel} ${app.name}`);
+      download.addEventListener('click', event => { event.stopPropagation(); runAppAction(app); });
       actions.append(download);
       card.append(top, category, description, actions);
       return card;
@@ -7277,8 +7367,8 @@
       return `${new Intl.NumberFormat(currentLanguage === 'en' ? 'en' : currentLanguage, { maximumFractionDigits: 2 }).format(amount)} ${units[unitIndex]}`;
     }
     async function getAppSizeBytes(app) {
-      // MODIFICAÇÃO: APK Minha Lista v4.0.0 com tamanho verificado de 103,296 bytes.
-      if (app.id === FEATURED_LOCAL_APP_ID) return 103296;
+      // MODIFICAÇÃO: APK Minha Lista v4.0.1 com tamanho verificado de 152,448 bytes.
+      if (app.id === FEATURED_LOCAL_APP_ID) return 152448;
       // MODIFICAÇÃO: tamanho verificado do APK de BlockWay (803,951 bytes).
       if (app.id === FEATURED_BLOCKWAY_APP_ID) return 803951;
       // MODIFICAÇÃO: tamanho verificado do APK Goal Rush (873,584 bytes).
@@ -7329,7 +7419,10 @@
       document.getElementById('appDetailsDescription').textContent = getLocalizedAppDescription(app);
       const updateButton = document.getElementById('appDetailsUpdateButton');
       updateButton.hidden = FEATURED_LOCAL_APPS.some(featuredApp => featuredApp.id === app.id);
-      document.getElementById('appDetailsDownloadButton').setAttribute('aria-label', `${t.downloadButton} ${app.name}`);
+      const detailsActionLabel = appActionLabel(app, t);
+      const detailsDownloadButton = document.getElementById('appDetailsDownloadButton');
+      detailsDownloadButton.textContent = detailsActionLabel;
+      detailsDownloadButton.setAttribute('aria-label', `${detailsActionLabel} ${app.name}`);
       appDetailsModal.classList.remove('is-opening');
       appDetailsModal.hidden = false;
       appDetailsModal.classList.add('is-opening');
@@ -7541,7 +7634,7 @@
     const downloadError = document.getElementById('downloadError');
     function syncBackgroundInert() {
       const drawerOpen = document.getElementById('sideDrawer').classList.contains('open');
-      const modalOpen = !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden || !document.getElementById("updateNoticeModal").hidden || !document.getElementById("newItemNoticeModal").hidden || !document.getElementById('downloadCompleteModal').hidden || !document.getElementById('holidayWelcomeModal').hidden || !document.getElementById('playProtectModal').hidden || !document.getElementById('reportFailureModal').hidden;
+      const modalOpen = !appDetailsModal.hidden || !downloadModal.hidden || !updateModal.hidden || !document.getElementById("categoriesModal").hidden || !document.getElementById("updateNoticeModal").hidden || !document.getElementById("newItemNoticeModal").hidden || !document.getElementById('downloadCompleteModal').hidden || !document.getElementById('holidayWelcomeModal').hidden || !document.getElementById('playProtectModal').hidden || !document.getElementById('reportFailureModal').hidden || !document.getElementById('exitConfirmModal').hidden;
       const blockBackground = drawerOpen || modalOpen;
       [document.querySelector('.topbar'), document.getElementById('inicio'), document.querySelector('footer')].forEach(element => { element.inert = blockBackground; });
       document.body.style.overflow = blockBackground ? 'hidden' : '';
@@ -7578,7 +7671,9 @@
     appDetailsDownloadButton.addEventListener('click', () => {
       const appId = selectedCustomAppId;
       if (!appId) return;
-      closeAppDetails(); runAppDownloadAction(appId);
+      const app = customApps.find(item => item.id === appId);
+      closeAppDetails();
+      if (app) runAppAction(app); else runAppDownloadAction(appId);
     });
     appDetailsUpdateButton.addEventListener('click', () => {
       const appId = selectedCustomAppId;
@@ -7633,8 +7728,8 @@
       const link = document.createElement('a');
       const safeName = app.name.normalize('NFKD').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'app';
       link.href = url; link.download = `${safeName}.html`; document.body.appendChild(link); link.click(); link.remove();
-      // MODIFICAÇÃO: avisa o usuário assim que o navegador inicia o download do arquivo do app.
-      showDownloadCompleteNotice(app);
+      // MODIFICAÇÃO: sem confirmação real do navegador, avisa só o início do download.
+      showInstallerDownloadNotice(app);
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
     async function saveAppDownload(app) {
@@ -7660,8 +7755,6 @@
       if (!app) return;
       try {
         await BlueStoreAPI.downloads.save(app);
-        // MODIFICAÇÃO: informa o usuário após a Blux concluir o fluxo local de download.
-        showDownloadCompleteNotice(app);
       } catch (error) {
         if (error.name === 'AbortError') { render(); return; }
         app.downloaded = false; app.fileHandle = null;
@@ -7801,6 +7894,48 @@
       reportFailureButton.focus();
     });
     // ===== FIM DA MODIFICAÇÃO: janela de reportar falha. =====
+    // ===== MODIFICAÇÃO: confirmação de saída; o app Android chama BluxRequestExit ao usar o botão voltar. =====
+    const exitConfirmModal = document.getElementById('exitConfirmModal');
+    function closeExitConfirm() {
+      if (exitConfirmModal.hidden) return;
+      exitConfirmModal.hidden = true;
+      syncBackgroundInert();
+    }
+    window.BluxRequestExit = function () {
+      if (!exitConfirmModal.hidden) { closeExitConfirm(); return; }
+      exitConfirmModal.hidden = false;
+      syncBackgroundInert();
+      document.getElementById('exitConfirmNo').focus();
+    };
+    document.getElementById('exitConfirmNo').addEventListener('click', closeExitConfirm);
+    // MODIFICAÇÃO: ao confirmar a saída, salva tudo automaticamente antes de fechar.
+    async function saveEverythingBeforeExit() {
+      persistStateNow();
+      try {
+        await Promise.race([
+          (async () => {
+            await syncFeaturedLocalApps();
+            for (const app of customApps) {
+              try { await savePublishedApp({ ...app, fileHandle: null }); } catch (error) {}
+            }
+          })(),
+          delay(3000)
+        ]);
+      } catch (error) {}
+      persistStateNow();
+    }
+    document.getElementById('exitConfirmYes').addEventListener('click', async () => {
+      const yesButton = document.getElementById('exitConfirmYes');
+      const noButton = document.getElementById('exitConfirmNo');
+      yesButton.disabled = true;
+      noButton.disabled = true;
+      await saveEverythingBeforeExit();
+      if (window.BluxNative && typeof window.BluxNative.exitApp === 'function') window.BluxNative.exitApp();
+      else { yesButton.disabled = false; noButton.disabled = false; closeExitConfirm(); }
+    });
+    // Fecha ao clicar fora da janela.
+    exitConfirmModal.addEventListener('click', event => { if (event.target === exitConfirmModal) closeExitConfirm(); });
+    // ===== FIM DA MODIFICAÇÃO: confirmação de saída. =====
     document.getElementById('categoryDialogClose').addEventListener('click', () => setCategoriesModalOpen(false, true));
     categoriesModal.addEventListener('click', event => { if (event.target === categoriesModal) setCategoriesModalOpen(false, true); });
     document.getElementById('categories').addEventListener('click', event => { const button = event.target.closest('.chip'); if (!button) return; document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active')); button.classList.add('active'); selectedCategory = button.dataset.category; saveState(); render(); setCategoriesModalOpen(false, true); });
