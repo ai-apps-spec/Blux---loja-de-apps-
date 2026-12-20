@@ -1,13 +1,13 @@
 {
   "blux": {
-    "version": "2.8.9",
-    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.8.9/Blux-v2.8.9.apk"
+    "version": "2.9.0",
+    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.9.0/Blux-v2.9.0.apk"
   },
   "apps": [
     {
       "name": "Minha Lista",
       "repo": "ai-apps-spec/App-de-lista-de-compras",
-      "version": "4.1.0"
+      "version": "4.1.1"
     },
     {
       "name": "Dicionário de códigos",
