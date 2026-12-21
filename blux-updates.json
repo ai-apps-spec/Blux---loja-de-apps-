@@ -1,7 +1,7 @@
 {
   "blux": {
-    "version": "2.9.3",
-    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.9.3/Blux-v2.9.3.apk"
+    "version": "2.9.4",
+    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v2.9.4/Blux-v2.9.4.apk"
   },
   "apps": [
     {
@@ -22,7 +22,7 @@
     {
       "name": "Goal Rush",
       "repo": "ai-apps-spec/Goal-Rush---futebol-2D",
-      "version": "4.0.0"
+      "version": "4.1.1"
     },
     {
       "name": "Planejar estudos",
