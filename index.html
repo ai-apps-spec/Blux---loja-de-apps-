@@ -285,6 +285,15 @@
     body.dark-theme .security-badge { border-color: #2c5c47; background: #17352a; color: #8fe3bb; }
     body.dark-theme .security-badge:hover, body.dark-theme .security-badge:focus-visible { border-color: #35a36a; background: #1d4434; }
     body.dark-theme .security-badge.is-pending { border-color: var(--line); background: var(--blue-light); color: #b8d5ff; }
+    /* ===== MODIFICAÇÃO: somente o ícone do selo de segurança no canto do ícone de cada card. ===== */
+    .app-icon-wrap { position: relative; flex: 0 0 54px; width: 54px; height: 54px; }
+    .app-icon-wrap .custom-app-icon, .app-icon-wrap .app-icon { display: block; }
+    .card-security-badge { position: absolute; z-index: 2; right: -5px; bottom: -5px; width: 21px; height: 21px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #e9f7f0; color: #17724c; box-shadow: 0 2px 7px rgba(23, 114, 76, .25); }
+    .card-security-badge svg { width: 12px; height: 12px; display: block; }
+    .card-security-badge.is-pending { background: var(--blue-light); color: var(--blue); box-shadow: 0 2px 7px rgba(23, 105, 224, .22); }
+    body.dark-theme .card-security-badge { border-color: var(--white); background: #17352a; color: #8fe3bb; }
+    body.dark-theme .card-security-badge.is-pending { background: var(--blue-light); color: #b8d5ff; }
+    /* ===== FIM DA MODIFICAÇÃO: ícone do selo no card. ===== */
     .security-dialog { width: min(440px, 100%); }
     .security-list { display: grid; margin: 0; }
     .security-row { padding: 12px 0; border-top: 1px solid var(--line); }
@@ -8312,6 +8321,16 @@
       showToast(translations[currentLanguage].installerOpenError);
     }
     // ===== FIM DA MODIFICAÇÃO: Baixar instala pelo instalador de pacotes nativo do Android. =====
+    // ===== MODIFICAÇÃO: somente a logo do selo de segurança nos cards (sem texto). =====
+    function securityCardBadgeMarkup(app, t) {
+      const verified = Boolean(app && app.verified === true);
+      const label = verified ? t.securityVerified : t.securityPending;
+      const icon = verified
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';
+      return `<span class="card-security-badge${verified ? '' : ' is-pending'}" role="img" aria-label="${label}" title="${label}">${icon}</span>`;
+    }
+    // ===== FIM DA MODIFICAÇÃO: logo do selo nos cards. =====
     function createCustomAppCard(app, t) {
       const card = document.createElement('article');
       // ===== MODIFICAÇÃO: classe exclusiva do Goal Rush para manter o botão Baixar no rodapé do card. =====
@@ -8326,10 +8345,14 @@
       // MODIFICAÇÃO: cabeçalho semântico para identidade do app no card.
       const top = document.createElement('header'); top.className = 'app-top';
       const icon = document.createElement('img'); icon.className = 'custom-app-icon'; icon.src = app.iconData; icon.alt = '';
+      // MODIFICAÇÃO: ícone do selo de segurança sobreposto ao canto do ícone do app, sem deslocar o layout.
+      const iconWrap = document.createElement('span'); iconWrap.className = 'app-icon-wrap';
+      iconWrap.appendChild(icon);
+      iconWrap.insertAdjacentHTML('beforeend', securityCardBadgeMarkup(app, t));
       const identity = document.createElement('div'); identity.className = 'app-name';
       // ===== MODIFICAÇÃO: títulos de cards personalizados são texto único, sem duplicação em marquee. =====
       const name = document.createElement('h3'); name.className = 'app-title'; name.title = app.name; name.textContent = app.name;
-      identity.append(name); top.append(icon, identity);
+      identity.append(name); top.append(iconWrap, identity);
       const category = document.createElement('span'); category.className = 'custom-app-category'; category.textContent = getLocalizedAppCategory(app);
       const description = document.createElement('p'); description.className = 'custom-app-meta'; description.textContent = getLocalizedAppDescription(app);
       const actions = document.createElement('div'); actions.className = 'custom-card-actions';
@@ -8493,7 +8516,7 @@
       const filtered = apps.filter(app => (selectedCategory === 'Todos' || app.category === selectedCategory) && `${app.name} ${app.maker} ${app.category} ${app.description}`.toLocaleLowerCase(locale).includes(term));
       const visibleCustomApps = customApps.filter(app => (selectedCategory === 'Todos' || (app.category || '').toLocaleLowerCase(locale) === selectedCategory.toLocaleLowerCase(locale)) && `${app.name} ${app.packageName} ${app.version} ${app.category || ''} ${app.description || ''}`.toLocaleLowerCase(locale).includes(term));
       if (selectedCustomAppId && !visibleCustomApps.some(app => app.id === selectedCustomAppId)) selectedCustomAppId = null;
-      grid.innerHTML = filtered.map(app => { const installed = installedApps.has(app.name); return `<article class="app-card"><header class="app-top"><div class="app-icon ${app.style}">${app.icon}</div><div class="app-name"><h3 class="app-title" title="${escapeAppTitleMarkup(app.name)}">${escapeAppTitleMarkup(app.name)}</h3><small class="app-marquee">${appMarqueeMarkup(app.maker)}</small></div></header><p class="app-desc app-marquee">${appMarqueeMarkup(app.description)}</p><div class="app-bottom"><!-- MODIFICAÇÃO: ícone de avaliação substituído pela imagem enviada. --><span class="rating"><img class="rating-icon" src="${BLUX_RATING_ICON_DATA}" alt="" aria-hidden="true"> ${app.rating}</span><button class="install${installed ? ' installed' : ''}" data-app="${app.name}" aria-label="${t.install} ${app.name}">${installed ? t.added : t.install}</button></div></article>`; }).join('');
+      grid.innerHTML = filtered.map(app => { const installed = installedApps.has(app.name); return `<article class="app-card"><header class="app-top"><span class="app-icon-wrap"><div class="app-icon ${app.style}">${app.icon}</div>${securityCardBadgeMarkup(app, t)}</span><div class="app-name"><h3 class="app-title" title="${escapeAppTitleMarkup(app.name)}">${escapeAppTitleMarkup(app.name)}</h3><small class="app-marquee">${appMarqueeMarkup(app.maker)}</small></div></header><p class="app-desc app-marquee">${appMarqueeMarkup(app.description)}</p><div class="app-bottom"><!-- MODIFICAÇÃO: ícone de avaliação substituído pela imagem enviada. --><span class="rating"><img class="rating-icon" src="${BLUX_RATING_ICON_DATA}" alt="" aria-hidden="true"> ${app.rating}</span><button class="install${installed ? ' installed' : ''}" data-app="${app.name}" aria-label="${t.install} ${app.name}">${installed ? t.added : t.install}</button></div></article>`; }).join('');
       grid.querySelectorAll('.install').forEach(button => button.addEventListener('click', () => { const name = button.dataset.app; if (installedApps.has(name)) installedApps.delete(name); else installedApps.add(name); saveState(); render(); }));
       visibleCustomApps.forEach(app => grid.appendChild(createCustomAppCard(app, t)));
       if (!filtered.length && !visibleCustomApps.length) grid.innerHTML = `<div class="empty">${t.emptyCatalog}</div>`;
