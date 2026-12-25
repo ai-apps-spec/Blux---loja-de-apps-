@@ -1,7 +1,7 @@
 {
   "blux": {
-    "version": "3.0.2",
-    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v3.0.2/Blux-v3.0.2.apk"
+    "version": "3.0.3",
+    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v3.0.3/Blux-v3.0.3.apk"
   },
   "apps": [
     {
@@ -33,6 +33,38 @@
       "name": "Pryx - plataforma de mini jogos",
       "repo": "ai-apps-spec/Pryx---plataforma-de-mini-jogos-",
       "version": "1.1.7"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "bluestore-featured-minha-lista-v1",
+      "name": "Minha Lista",
+      "type": "app"
+    },
+    {
+      "id": "bluestore-featured-minha-lista-v2-dicionario",
+      "name": "Dicionário de códigos",
+      "type": "app"
+    },
+    {
+      "id": "blux-featured-blockway-v1",
+      "name": "BlockWay",
+      "type": "jogo"
+    },
+    {
+      "id": "blux-featured-goal-rush-v1",
+      "name": "Goal Rush",
+      "type": "jogo"
+    },
+    {
+      "id": "blux-featured-planejar-estudos-v1",
+      "name": "Planejar estudos",
+      "type": "app"
+    },
+    {
+      "id": "blux-featured-pryx-v1",
+      "name": "Pryx - plataforma de mini jogos",
+      "type": "jogo"
     }
   ]
 }
