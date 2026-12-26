@@ -1,7 +1,8 @@
 {
   "blux": {
-    "version": "3.0.3",
-    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v3.0.3/Blux-v3.0.3.apk"
+    "version": "3.0.4",
+    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v3.0.4/Blux-v3.0.4.apk",
+    "signingCertSha256": "c7fe0da0bd149dd1bce423c82ffcf499953e8ece43e64f6328481e6af55da7da"
   },
   "apps": [
     {
@@ -39,32 +40,44 @@
     {
       "id": "bluestore-featured-minha-lista-v1",
       "name": "Minha Lista",
-      "type": "app"
+      "type": "app",
+      "packageName": "com.minhalista.app",
+      "signingCertSha256": "1c7d007b5ad38cee2bf874b933d761a4b408aaf8f2080602cbaceae3e61a9dae"
     },
     {
       "id": "bluestore-featured-minha-lista-v2-dicionario",
       "name": "Dicionário de códigos",
-      "type": "app"
+      "type": "app",
+      "packageName": "com.htmlapp.dicionriodecdigohtml.zheh",
+      "signingCertSha256": "b58d13702f0070c61a6328b7e31d0ecfee72d0a8e4445712dee18401590b474b"
     },
     {
       "id": "blux-featured-blockway-v1",
       "name": "BlockWay",
-      "type": "jogo"
+      "type": "jogo",
+      "packageName": "com.brynforge.blockway.game",
+      "signingCertSha256": "6b278910c07f0e4a65501736df7dbc9f6f67a039a0b7acfc0bae10f1f9af104b"
     },
     {
       "id": "blux-featured-goal-rush-v1",
       "name": "Goal Rush",
-      "type": "jogo"
+      "type": "jogo",
+      "packageName": "com.goalrush.app",
+      "signingCertSha256": "63b8e555b41fd559fe938a99c976d6fec7f17ec64f827e0dfcb44c1f82c8b87c"
     },
     {
       "id": "blux-featured-planejar-estudos-v1",
       "name": "Planejar estudos",
-      "type": "app"
+      "type": "app",
+      "packageName": "com.htmlapp.planejarestudos.app",
+      "signingCertSha256": "36e40ef58d9d761720c786862350c9ba11f0e5a4b8d2a926622e6ac4f506e431"
     },
     {
       "id": "blux-featured-pryx-v1",
       "name": "Pryx - plataforma de mini jogos",
-      "type": "jogo"
+      "type": "jogo",
+      "packageName": "com.pryx.app",
+      "signingCertSha256": "00c7d40bed24843009cdce47fe9a8e60b335824402c9b3bf2bc225ea43f7fd72"
     }
   ]
 }
