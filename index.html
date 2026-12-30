@@ -9596,5 +9596,9 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDownloadStatus(); });
     PWA_APP_ID ? bootPwaMode() : bootBlueStore();
   </script>
+<script>
+/* MODIFICAÇÃO: nome exato do app é Blux Launcher; corrige cópias/renomeações antigas no aparelho. */
+(function(){function fix(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('Blux Store Launcher')>=0)n.nodeValue=n.nodeValue.split('Blux Store Launcher').join('Blux Launcher');}if(document.title.indexOf('Blux Store Launcher')>=0)document.title=document.title.split('Blux Store Launcher').join('Blux Launcher');}function start(){fix();new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target.parentNode||document.body);else m.addedNodes.forEach(function(x){if(x.nodeType===1)fix(x);else if(x.nodeType===3&&x.nodeValue.indexOf('Blux Store Launcher')>=0)x.nodeValue=x.nodeValue.split('Blux Store Launcher').join('Blux Launcher');});});}).observe(document.body,{childList:true,subtree:true,characterData:true});setInterval(fix,500);}if(document.body)start();else document.addEventListener('DOMContentLoaded',start);})();
+</script>
 </body>
 </html>
