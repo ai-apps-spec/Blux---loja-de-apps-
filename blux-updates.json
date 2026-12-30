@@ -1,7 +1,7 @@
 {
   "blux": {
-    "version": "3.0.23",
-    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v3.0.23/Blux-v3.0.23.apk",
+    "version": "3.0.24",
+    "apkUrl": "https://github.com/ai-apps-spec/Blux---loja-de-apps-/releases/download/v3.0.24/Blux-v3.0.24.apk",
     "signingCertSha256": "c7fe0da0bd149dd1bce423c82ffcf499953e8ece43e64f6328481e6af55da7da"
   },
   "apps": [
@@ -85,7 +85,7 @@
       "type": "app",
       "packageName": "com.bluxlauncher.app",
       "signingCertSha256": "232efbd7bf5e0f80c484eba6bc04c7015e5744a0b9b79244b9c0f60a9577816d",
-      "version": "1.4.5"
+      "version": "1.4.11"
     }
   ]
 }
