@@ -8466,6 +8466,10 @@
       for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
         if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
       }
+      // MODIFICACAO: oficial vence versão de teste de mesma base.
+      const aPreview = /preview/i.test(String(a || ''));
+      const bPreview = /preview/i.test(String(b || ''));
+      if (aPreview !== bPreview) return aPreview ? -1 : 1;
       return 0;
     }
     function installedVersionOf(app) {
