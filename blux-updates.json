@@ -93,7 +93,7 @@
       "type": "app",
       "packageName": "com.bluxbot.app",
       "signingCertSha256": "55ca4b17ab61aa079ceb5a8067a9ca3e3b5607d2c3606ad761b37aed2f826b4d",
-      "version": "1.0.0"
+      "version": "1.0.2"
     }
   ]
 }
