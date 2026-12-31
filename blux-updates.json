@@ -86,6 +86,14 @@
       "packageName": "com.bluxlauncher.app",
       "signingCertSha256": "232efbd7bf5e0f80c484eba6bc04c7015e5744a0b9b79244b9c0f60a9577816d",
       "version": "1.4.11"
+    },
+    {
+      "id": "blux-bot-com-bluxbot-app",
+      "name": "Blux Bot",
+      "type": "app",
+      "packageName": "com.bluxbot.app",
+      "signingCertSha256": "55ca4b17ab61aa079ceb5a8067a9ca3e3b5607d2c3606ad761b37aed2f826b4d",
+      "version": "1.0.0"
     }
   ]
 }
