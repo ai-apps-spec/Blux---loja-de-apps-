@@ -8427,6 +8427,11 @@
     // instalada na versão esperada = sucesso, senão = cancelado.
     function checkPendingInstallOnReturn() {
       if (!pendingDownloadApp || pendingInstallResolved || !pendingInstallerOpened) return;
+      // MODIFICAÇÃO: com a ponte nova, quem decide sucesso/cancelamento é
+      // o Android (sessão do instalador). A reserva abaixo não pode
+      // declarar "Download cancelado" de pacote novo que a loja ainda
+      // não enxerga instalado.
+      if (window.BluxNative && typeof window.BluxNative.installApkForPackage === 'function') return;
       if (document.hidden) return;
       clearPendingInstallCheck();
       let elapsed = 0;
